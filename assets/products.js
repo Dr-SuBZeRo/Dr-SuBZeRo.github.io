@@ -12,6 +12,7 @@
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
   var size=function(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":(n/1024).toFixed(0)+" KB";};
   var apiUrl="https://api.github.com/repos/"+repo.split("/").map(encodeURIComponent).join("/")+"/releases?per_page=100";
+  var refreshTimer=null;
   var officialUrl="https://github.com/"+repo+"/releases";
 
   function renderRelease(release){
@@ -49,4 +50,6 @@
   }
 
   loadReleases();
+  if(refreshTimer)window.clearInterval(refreshTimer);
+  refreshTimer=window.setInterval(loadReleases,5*60*1000);
 })();
