@@ -107,7 +107,7 @@ No package installation or compilation is required.
 
 3. Open **http://localhost:8000** in your browser.
 
-You can also open `index.html directly, but a local server is preferable when checking page behaviour.
+You can also open `index.html` directly, but a local server is preferable when checking page behaviour.
 
 ## Deployment
 
