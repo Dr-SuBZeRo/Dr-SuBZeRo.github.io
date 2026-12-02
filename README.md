@@ -19,32 +19,39 @@
 
 This repository contains the official portfolio website of **SuBZeRo**, an independent Android developer focused on building practical applications with thoughtful interfaces, dependable engineering and respect for user privacy.
 
-The site presents the developer profile, current applications, engineering principles and technology choices. **SuBZeRo is the developer identity**; each application keeps its own name and identity.
+The site presents the developer profile, featured applications, a full product catalogue, product-specific information pages, GitHub release downloads, engineering principles and technology choices. **SuBZeRo is the developer identity**; each application keeps its own name and identity.
 
 **Live website:** https://dr-subzero.github.io/
 
-## Current applications
+## Product catalogue
 
-The portfolio currently highlights these three projects:
+The website now includes a dedicated [Products page](https://dr-subzero.github.io/products/) covering all six current software projects:
 
-| Application | What it does | Project |
-|---|---|---|
-| **MargiQ** | Profit, pricing and margin calculations | [Repository](https://github.com/Dr-SuBZeRo/MargiQ) · [Latest release](https://github.com/Dr-SuBZeRo/MargiQ/releases/latest) |
-| **CashQ** | Indian rupee cash counting and session management | [Repository](https://github.com/Dr-SuBZeRo/CashQ) |
-| **WalletQ** | Personal money management | [Repository](https://github.com/Dr-SuBZeRo/WalletQ) |
+| Product | Platform | Current status | Product page |
+|---|---|---|---|
+| **MargiQ** | Android | v2.3.1 released | [Overview](https://dr-subzero.github.io/products/margiq/) · [Downloads](https://dr-subzero.github.io/products/margiq/downloads/) |
+| **CashQ** | Android | v1.2.0 released | [Overview](https://dr-subzero.github.io/products/cashq/) · [Downloads](https://dr-subzero.github.io/products/cashq/downloads/) |
+| **WalletQ** | Android | v1.0.1 released | [Overview](https://dr-subzero.github.io/products/walletq/) · [Downloads](https://dr-subzero.github.io/products/walletq/downloads/) |
+| **StockQ** | Android | Development; no published release | [Overview](https://dr-subzero.github.io/products/stockq/) · [Downloads](https://dr-subzero.github.io/products/stockq/downloads/) |
+| **ClinicQ** | Android | Early development; no published release | [Overview](https://dr-subzero.github.io/products/clinicq/) · [Downloads](https://dr-subzero.github.io/products/clinicq/downloads/) |
+| **Environment Deep Cleaner** | Windows | Scripts committed; no published release | [Overview](https://dr-subzero.github.io/products/environment-deep-cleaner/) · [Downloads](https://dr-subzero.github.io/products/environment-deep-cleaner/downloads/) |
 
-Project availability and development status can change. Check each repository for the current source code, release information and roadmap.
+The homepage continues to feature MargiQ, CashQ and WalletQ. StockQ and ClinicQ are listed in the full catalogue with their development status clearly identified. Environment Deep Cleaner is listed as a Windows desktop utility project.
+
+Each product has a dedicated information page and a version/download page. Download pages query the public GitHub Releases API at runtime, list published releases and their attached assets, and link directly to the original release files. APK and AAB files are identified as separate Android distribution formats. Projects without published GitHub Releases are not shown as if downloadable release builds exist.
 
 ## Website features
 
 - **Developer portfolio** — introduction, profile and direct GitHub links.
-- **Application showcase** — dedicated summaries and repository links for the current projects.
+- **Product catalogue** — one listing for Android apps and desktop utilities, with explicit release/development status.
+- **Product pages** — individual pages with documented purpose, capabilities, repository, privacy and status links.
+- **Version downloads** — release history loaded from each repository's GitHub Releases API, with direct asset links.
 - **Animated hero visual** — profile image at the centre, with application icons following animated orbital paths.
 - **Engineering principles** — privacy, offline-minded design, accessibility and transparent development.
 - **Technology overview** — tools and engineering practices used across projects.
 - **Responsive navigation** — desktop navigation and a collapsible mobile menu.
 - **Motion accessibility** — respects the visitor's reduced-motion preference.
-- **Search and sharing metadata** — page description, social preview and structured developer information.
+- **Search and sharing metadata** — page descriptions, canonical URLs, social preview and structured developer information.
 
 ## Design direction
 
@@ -58,7 +65,7 @@ This is a lightweight static website built with:
 
 - HTML5 for semantic page structure.
 - CSS for layout, responsive behaviour, visual effects and animations.
-- Vanilla JavaScript for mobile navigation and scroll-based reveal effects.
+- Vanilla JavaScript for mobile navigation, scroll-based reveal effects and dynamic GitHub release listings.
 - GitHub Pages for hosting and deployment.
 
 There is no frontend framework, application backend, database or build system required for the website.
@@ -69,9 +76,14 @@ There is no frontend framework, application backend, database or build system re
 .
 ├── index.html                 # Main developer portfolio
 ├── privacy.html               # Website privacy notice
+├── products/
+│   ├── index.html              # Full product catalogue
+│   └── <product>/              # Product details and downloads pages
 ├── assets/
-│   ├── favicon.svg            # Browser and bookmark icon
-│   └── social-preview.svg     # Link-sharing preview artwork
+│   ├── favicon.svg             # Browser and bookmark icon
+│   ├── social-preview.svg      # Link-sharing preview artwork
+│   ├── products.css           # Product catalogue and page styles
+│   └── products.js            # GitHub Releases API integration
 ├── LICENSE                    # Website source licence
 └── README.md                  # Project documentation
 ```
