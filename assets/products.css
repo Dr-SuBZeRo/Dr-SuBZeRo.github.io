@@ -15,3 +15,10 @@
 .release-notes pre code{padding:0;border:0;background:none}
 .release-notes hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .release-notes strong{color:#e7f0fa}
+
+/* Compact release archive: heading, direct downloads and GitHub notes link */
+.release-card{padding:20px 22px}
+.release-head{align-items:center}
+.release-head h2{margin:0}
+.release-date{margin-top:4px}
+.asset-list{margin-top:14px}
