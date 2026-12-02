@@ -39,7 +39,7 @@
     return out.join("\n");
   }
   root.innerHTML='<div class="empty">Loading published GitHub releases…</div>';
-  fetch("https://api.github.com/repos/"+encodeURIComponent(repo)+"/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"}})
+  fetch("https://api.github.com/repos/"+repo.split("/").map(encodeURIComponent).join("/")+"/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"}})
     .then(function(r){if(!r.ok)throw Error("GitHub returned "+r.status);return r.json();})
     .then(function(rs){
       if(!rs.length){root.innerHTML='<div class="empty"><strong>No published GitHub Releases yet.</strong><br>Published versions and attached assets will appear here automatically after a release is created. See the official Releases page for current status.</div>';return;}
