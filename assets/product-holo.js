@@ -1,6 +1,7 @@
 (function(){
   "use strict";
-  var cards=document.querySelectorAll(".holo-card");
+  if(!document.body.classList.contains("catalogue-page"))return;
+  var cards=document.querySelectorAll(".catalogue-page .holo-card");
   if(!cards.length||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 
   cards.forEach(function(card){
