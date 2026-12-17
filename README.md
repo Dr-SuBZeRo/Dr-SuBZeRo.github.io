@@ -25,7 +25,7 @@ The site presents the developer profile, featured applications, a full product c
 
 ## Product catalogue
 
-The website now includes a dedicated [Products page](https://dr-subzero.github.io/products/) covering all six current software projects:
+The website now includes a dedicated [Products page](https://dr-subzero.github.io/products/) covering all seven current software projects:
 
 | Product | Platform | Current status | Product page |
 |---|---|---|---|
@@ -35,8 +35,9 @@ The website now includes a dedicated [Products page](https://dr-subzero.github.i
 | **StockQ** | Android | Development; no published release | [Overview](https://dr-subzero.github.io/products/stockq/) · [Downloads](https://dr-subzero.github.io/products/stockq/downloads/) |
 | **ClinicQ** | Android | Early development; no published release | [Overview](https://dr-subzero.github.io/products/clinicq/) · [Downloads](https://dr-subzero.github.io/products/clinicq/downloads/) |
 | **Environment Deep Cleaner** | Windows | Scripts committed; no published release | [Overview](https://dr-subzero.github.io/products/environment-deep-cleaner/) · [Downloads](https://dr-subzero.github.io/products/environment-deep-cleaner/downloads/) |
+| **CertQ** | Android | Active development; pre-release, no published release | [Overview](https://dr-subzero.github.io/certq/) · [Downloads](https://dr-subzero.github.io/certq/downloads/) · [Privacy](https://dr-subzero.github.io/certq/privacy/) |
 
-The homepage continues to feature MargiQ, CashQ and WalletQ. StockQ and ClinicQ are listed in the full catalogue with their development status clearly identified. Environment Deep Cleaner is listed as a Windows desktop utility project.
+The homepage continues to feature the three released Android products. CertQ is presented as an active pre-release project; StockQ and ClinicQ remain development projects in the full catalogue with their status clearly identified. Environment Deep Cleaner is listed as a Windows desktop utility project.
 
 Each product has a dedicated information page and a version/download page. Download pages query the public GitHub Releases API at runtime, list published releases and their attached assets, and link directly to the original release files. APK and AAB files are identified as separate Android distribution formats. Projects without published GitHub Releases are not shown as if downloadable release builds exist.
 
@@ -44,7 +45,7 @@ Each product has a dedicated information page and a version/download page. Downl
 
 - **Developer portfolio** — introduction, profile and direct GitHub links.
 - **Product catalogue** — one listing for Android apps and desktop utilities, with explicit release/development status.
-- **Product pages** — individual pages with documented purpose, capabilities, repository, privacy and status links.
+- **Product pages** — individual pages with documented purpose, capabilities, repository, privacy and status links, including the CertQ pre-release page.
 - **Version downloads** — release history loaded from each repository's GitHub Releases API, with direct asset links.
 - **Animated hero visual** — profile image at the centre, with application icons following animated orbital paths.
 - **Engineering principles** — privacy, offline-minded design, accessibility and transparent development.
@@ -76,6 +77,10 @@ There is no frontend framework, application backend, database or build system re
 .
 ├── index.html                 # Main developer portfolio
 ├── privacy.html               # Website privacy notice
+├── certq/
+│   ├── index.html              # CertQ pre-release product information
+│   ├── downloads/index.html    # Live GitHub Releases listing
+│   └── privacy/index.html      # CertQ pre-release privacy notice
 ├── products/
 │   ├── index.html              # Full product catalogue
 │   └── <product>/              # Product details and downloads pages
