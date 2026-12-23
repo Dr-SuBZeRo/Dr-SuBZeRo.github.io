@@ -1,444 +1,154 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="SuBZeRo is an independent Android developer building thoughtful, privacy-focused software. Explore MargiQ, CashQ, WalletQ and CertQ.">
-  <meta name="author" content="SuBZeRo">
-  <meta name="robots" content="index, follow">
-  <meta name="google-site-verification" content="W6uGMnbYDttUsWEl87cUVgWR9emufA5Aybbj_xFqaR4" />
-  <title>SuBZeRo — Independent Android Developer</title>
-  <link rel="canonical" href="https://dr-subzero.github.io/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dr-subzero.github.io/">
-  <meta property="og:title" content="SuBZeRo — Independent Android Developer">
-  <meta property="og:description" content="Thoughtful software. Private by design. Built independently.">
-  <meta property="og:image" content="https://dr-subzero.github.io/assets/social-preview.svg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="SuBZeRo">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SuBZeRo — Independent Android Developer">
-  <meta name="twitter:description" content="Thoughtful software. Private by design. Built independently.">
-  <meta name="twitter:image" content="https://dr-subzero.github.io/assets/social-preview.svg">
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"Person",
-    "name":"SuBZeRo",
-    "url":"https://dr-subzero.github.io/",
-    "sameAs":["https://github.com/Dr-SuBZeRo"],
-    "jobTitle":"Independent Android Developer",
-    "knowsAbout":["Android development","Kotlin","Jetpack Compose","Privacy-focused software"]
-  }
-  </script>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg:#080d18; --bg2:#0b1322; --panel:#101b2d; --panel2:#0d1727;
-      --line:rgba(174,194,220,.13); --line-strong:rgba(174,194,220,.22);
-      --text:#f1f5fb; --muted:#98a8bd; --soft:#c2ccda;
-      --blue:#55a7ff; --cyan:#48d7e8; --gold:#d5b77c; --green:#68d4ac;
-      --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-      --display:"Manrope",system-ui,sans-serif; --mono:"DM Mono",monospace;
-      --nav:76px; --max:1240px;
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 22px);background:var(--bg)}
-    body{min-width:320px;overflow-x:hidden;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
-    body::before{position:fixed;inset:0;z-index:-2;pointer-events:none;content:"";background:radial-gradient(ellipse at 78% 5%,rgba(31,105,174,.16),transparent 38%),radial-gradient(ellipse at 8% 38%,rgba(18,89,123,.10),transparent 34%),linear-gradient(180deg,#080d18,#09111e 55%,#080d18)}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:8px}
-    ::selection{background:rgba(72,215,232,.25);color:white}
-    .skip{position:fixed;top:12px;left:12px;z-index:100;padding:10px 16px;background:var(--cyan);color:#04111a;border-radius:8px;transform:translateY(-150%)}
-    .skip:focus{transform:none}
-    .container{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
-    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--cyan);font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
-    .eyebrow::before{width:22px;height:1px;background:currentColor;content:""}
-    .section{padding:112px 0;border-top:1px solid var(--line)}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:48px}
-    .section-head h2{max-width:700px;margin-top:15px;font:700 clamp(34px,5vw,58px)/1.08 var(--display);letter-spacing:-.055em}
-    .section-head p{max-width:420px;color:var(--muted);font-size:15px}
-    .accent{color:var(--cyan)}
-    /* Navigation */
-    .nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid var(--line);background:rgba(8,13,24,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-    .nav-inner{height:var(--nav);display:flex;align-items:center;justify-content:space-between}
-    .brand{display:inline-flex;align-items:center;gap:12px;font:800 19px var(--display);letter-spacing:-.045em}
-    .brand-mark{display:block;width:42px;height:42px;flex:0 0 42px;padding:2px;overflow:hidden;border:1px solid rgba(72,215,232,.48);border-radius:13px;background:linear-gradient(145deg,rgba(72,215,232,.2),rgba(85,167,255,.06));box-shadow:0 0 24px rgba(72,215,232,.1)}
-    .brand-mark img{display:block;width:100%;height:100%;border-radius:10px;object-fit:cover}
-    .brand small{display:block;margin-top:-2px;color:var(--muted);font:400 9px var(--mono);letter-spacing:.12em}
-    .nav-links{display:flex;align-items:center;gap:32px;list-style:none;color:var(--soft);font-size:13px}
-    .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--cyan)}
-    .nav-cta{padding:10px 17px;border:1px solid var(--line-strong);border-radius:8px;color:var(--text);font-size:12px}
-    .nav-cta:hover{border-color:var(--cyan);color:var(--cyan)}
-    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:21px}
-    /* Hero */
-    .hero{position:relative;min-height:790px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:64px;padding:calc(var(--nav) + 94px) 0 100px}
-    .hero-copy{position:relative;z-index:2}
-    .availability{display:inline-flex;align-items:center;gap:9px;margin-bottom:28px;padding:7px 12px;border:1px solid rgba(104,212,172,.2);border-radius:99px;background:rgba(104,212,172,.06);color:#a9e9d1;font:11px var(--mono);letter-spacing:.04em}
-    .pulse-dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--green)}
-    .pulse-dot::after{position:absolute;inset:-5px;border:1px solid var(--green);border-radius:50%;content:"";animation:pulse 2.4s ease-out infinite}
-    @keyframes pulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.4);opacity:0}}
-    .hero h1{max-width:720px;font:800 clamp(48px,6.5vw,82px)/1.04 var(--display);letter-spacing:-.075em}
-    .hero h1 .line{display:block}
-    .hero h1 .gradient{background:linear-gradient(100deg,#f4f7fc 5%,#8ed9ff 52%,#6cbbff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero-description{max-width:590px;margin-top:28px;color:var(--muted);font-size:17px;line-height:1.85}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-    .btn{display:inline-flex;min-height:49px;align-items:center;justify-content:center;gap:10px;padding:0 19px;border:1px solid var(--line-strong);border-radius:9px;font-size:13px;font-weight:600;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
-    .btn:hover{transform:translateY(-3px)}
-    .btn-primary{border-color:#72c9f4;background:linear-gradient(110deg,#6fc7f1,#72e0e3);color:#061522;box-shadow:0 8px 30px rgba(72,215,232,.13)}
-    .btn-primary:hover{box-shadow:0 12px 38px rgba(72,215,232,.24)}
-    .btn-secondary{background:rgba(255,255,255,.025);color:var(--text)}
-    .btn-secondary:hover{border-color:var(--cyan);color:var(--cyan)}
-    .hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px;color:#8495aa;font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-    .hero-meta span{display:flex;align-items:center;gap:8px}
-    .hero-meta b{color:var(--cyan);font-weight:400}
-    /* Animated system illustration */
-    .visual{position:relative;min-width:0;aspect-ratio:1/1;display:grid;place-items:center;isolation:isolate;container-type:inline-size}
-    .visual::before{position:absolute;inset:9%;border:1px solid rgba(94,170,220,.12);border-radius:50%;content:"";box-shadow:0 0 100px rgba(31,124,191,.08),inset 0 0 80px rgba(31,124,191,.04)}
-    .visual::after{position:absolute;inset:20%;border:1px dashed rgba(94,170,220,.19);border-radius:50%;content:"";animation:rotate 70s linear infinite}
-    @keyframes rotate{to{transform:rotate(360deg)}}
-    .visual-grid{position:absolute;inset:0;opacity:.28;background-image:linear-gradient(rgba(91,148,190,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(91,148,190,.09) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(circle,black 0%,transparent 72%)}
-    .orbit{position:absolute;inset:13%;border:1px solid rgba(72,215,232,.18);border-radius:50%;animation:rotate 34s linear infinite}
-    .orbit.orbit-two{inset:29%;border-color:rgba(85,167,255,.24);border-style:dashed;animation-direction:reverse;animation-duration:48s}
-    .orbit-apps{inset:13%;border:0;animation:rotate 42s linear infinite}
-    .orbit-node{position:absolute;top:50%;left:50%;width:72px;height:72px;margin:-36px;border:1px solid rgba(154,194,226,.28);border-radius:19px;background:#101d30;box-shadow:0 14px 38px rgba(0,0,0,.4);overflow:hidden}
-    .orbit-node img{display:block;width:100%;height:100%;object-fit:cover;animation:rotate 42s linear infinite reverse}
-    .orbit-apps .orbit-node{margin:0}
-    .orbit-apps .orbit-node.one{top:0;left:50%;transform:translate(-50%,-50%)}
-    .orbit-apps .orbit-node.two{top:80%;left:5%;transform:translate(-50%,-50%)}
-    .orbit-apps .orbit-node.three{top:80%;left:95%;transform:translate(-50%,-50%)}
-    .orbit-core{position:relative;z-index:3;width:148px;height:148px;display:grid;place-items:center;border:1px solid rgba(72,215,232,.42);border-radius:42px;background:radial-gradient(circle at 35% 25%,#1b3b56,#0b1729 68%);box-shadow:0 0 0 12px rgba(72,215,232,.035),0 0 80px rgba(72,215,232,.15),inset 0 0 32px rgba(72,215,232,.1);animation:core-float 6s ease-in-out infinite}
-    .orbit-core img{display:block;width:100%;height:100%;padding:7px;border-radius:inherit;object-fit:cover}
-    .core-caption{position:absolute;bottom:calc(50% - 112px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#8ca9c3;font:10px var(--mono);letter-spacing:.2em}
-    @keyframes core-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-    .visual-label{position:absolute;z-index:4;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(12,24,40,.85);color:#b6c8dc;font:10px var(--mono);backdrop-filter:blur(12px)}
-    .visual-label.label-a{top:14%;right:1%}.visual-label.label-b{bottom:17%;left:0}
-    .visual-label strong{color:var(--cyan);font-weight:400}
-    .visual-scan{position:absolute;inset:8%;border-radius:50%;overflow:hidden;pointer-events:none}
-    .visual-scan::after{position:absolute;left:0;right:0;top:-30%;height:25%;content:"";background:linear-gradient(transparent,rgba(72,215,232,.055),transparent);animation:scan 7s ease-in-out infinite}
-    @keyframes scan{0%,100%{top:-30%}55%{top:110%}}
-    /* Project overview */
-    .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .project-card{position:relative;display:flex;min-height:430px;flex-direction:column;padding:27px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(155deg,rgba(19,35,56,.94),rgba(11,19,32,.96));overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
-    .project-card::before{position:absolute;top:-90px;right:-80px;width:220px;height:220px;border-radius:50%;background:var(--card-glow,rgba(72,215,232,.1));filter:blur(55px);content:"";pointer-events:none}
-    .project-card:hover{transform:translateY(-7px);border-color:rgba(90,190,225,.38);box-shadow:0 22px 60px rgba(0,0,0,.25)}
-    .project-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
-    .project-icon{width:72px;height:72px;flex:0 0 72px;overflow:hidden;border:1px solid var(--line-strong);border-radius:18px;background:#0b1525;box-shadow:0 10px 28px rgba(0,0,0,.22)}
-    .project-icon img{display:block;width:100%;height:100%;object-fit:cover}
-    .project-status{padding:6px 9px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-    .project-status.live{border-color:rgba(104,212,172,.24);background:rgba(104,212,172,.07);color:#8fe2bf}
-    .project-status.build{border-color:rgba(85,167,255,.25);color:#9dcaff}
-    .project-card h3{position:relative;z-index:1;margin-top:26px;font:700 29px var(--display);letter-spacing:-.045em}
-    .project-subtitle{position:relative;z-index:1;margin-top:3px;color:var(--cyan);font:10px var(--mono);letter-spacing:.06em}
-    .project-description{position:relative;z-index:1;margin-top:17px;color:var(--muted);font-size:13px;line-height:1.8}
-    .feature-list{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;list-style:none}
-    .feature-list li{padding:5px 8px;border:1px solid rgba(174,194,220,.12);border-radius:6px;color:#b7c5d5;font-size:10px}
-    .project-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:25px}
-    .project-link{display:inline-flex;align-items:center;gap:9px;color:var(--text);font-size:12px;font-weight:600}
-    .project-link span{color:var(--cyan);transition:transform .2s}
-    .project-link:hover span{transform:translateX(4px)}
-    .project-version{color:#74869c;font:9px var(--mono)}
-    /* Detail panels */
-    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .detail-card{padding:30px;border:1px solid var(--line);border-radius:15px;background:rgba(13,24,40,.72)}
-    .detail-card .number{color:var(--cyan);font:11px var(--mono)}
-    .detail-card h3{margin-top:14px;font:700 23px var(--display);letter-spacing:-.035em}
-    .detail-card p{margin-top:10px;color:var(--muted);font-size:13px}
-    .detail-card ul{display:grid;gap:9px;margin-top:20px;list-style:none}
-    .detail-card li{display:flex;gap:10px;color:#bdc9d8;font-size:12px}
-    .detail-card li::before{content:"↳";color:var(--cyan);font-family:var(--mono)}
-    /* Stack */
-    .stack-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;padding:38px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,rgba(16,30,49,.92),rgba(9,18,31,.92))}
-    .stack-copy h3{font:700 28px var(--display);letter-spacing:-.04em}
-    .stack-copy p{max-width:540px;margin-top:13px;color:var(--muted);font-size:14px}
-    .stack-tags{display:flex;flex-wrap:wrap;align-content:start;gap:10px}
-    .stack-tags span{padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);color:#c8d7e7;font:11px var(--mono)}
-    .principles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-    .principle{padding:22px;border:1px solid var(--line);border-radius:13px;background:rgba(11,21,36,.72)}
-    .principle .symbol{color:var(--cyan);font:20px var(--mono)}
-    .principle h3{margin-top:14px;font:700 15px var(--display)}
-    .principle p{margin-top:8px;color:var(--muted);font-size:11px;line-height:1.75}
-    /* About / CTA / Footer */
-    .about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px;align-items:center}
-    .profile-card{position:relative;max-width:320px;padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#14243a,#0b1423);text-align:center}
-    .profile-photo{width:116px;height:116px;margin:0 auto 18px;border:2px solid rgba(72,215,232,.35);border-radius:50%;overflow:hidden;box-shadow:0 0 35px rgba(72,215,232,.1)}
-    .profile-photo img{width:100%;height:100%;object-fit:cover}
-    .profile-card h3{font:700 22px var(--display)}
-    .profile-card p{margin-top:4px;color:var(--muted);font-size:11px}
-    .profile-card .github-handle{display:inline-block;margin-top:16px;color:var(--cyan);font:10px var(--mono)}
-    .about-copy h2{margin-top:15px;font:700 clamp(32px,4.5vw,50px)/1.12 var(--display);letter-spacing:-.055em}
-    .about-copy p{max-width:650px;margin-top:20px;color:var(--muted);font-size:15px}
-    .about-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
-    .about-facts span{padding:8px 11px;border:1px solid var(--line);border-radius:7px;color:#b8c9dc;font:10px var(--mono)}
-    .contact-band{position:relative;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:48px;border:1px solid rgba(72,215,232,.22);border-radius:18px;background:radial-gradient(ellipse at 90% 20%,rgba(72,215,232,.12),transparent 45%),linear-gradient(110deg,#10243a,#0b1525);overflow:hidden}
-    .contact-band h2{font:700 clamp(27px,4vw,42px)/1.15 var(--display);letter-spacing:-.05em}
-    .contact-band p{margin-top:9px;color:var(--muted);font-size:13px}
-    footer{padding:28px 0 38px;border-top:1px solid var(--line);color:#7f91a8;font-size:11px}
-    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .footer-links{display:flex;gap:22px}.footer-links a:hover{color:var(--cyan)}
-    .footer-brand{color:#c8d7e7;font-weight:700}
-    /* Reveal and motion preferences */
-    .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.16,1,.3,1)}
-    .reveal.visible{opacity:1;transform:none}
-    .hero .reveal{opacity:1;transform:none}
-    @media(max-width:1000px){
-      .hero{grid-template-columns:1fr .85fr;gap:24px;min-height:700px}
-      .orbit-node{width:62px;height:62px;margin:-31px}
-      .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .project-card:last-child{grid-column:1/-1;min-height:350px}
-      .principles-grid{grid-template-columns:repeat(2,1fr)}
-    }
-    @media(max-width:760px){
-      :root{--nav:68px}
-      .container{width:min(100% - 40px,var(--max))}
-      .section{padding:78px 0}
-      .section-head{display:block;margin-bottom:32px}
-      .section-head p{margin-top:15px}
-      .nav-links{position:absolute;top:calc(var(--nav) + 1px);left:0;right:0;display:none;align-items:stretch;gap:0;padding:10px 20px 18px;border-bottom:1px solid var(--line);background:rgba(8,13,24,.98)}
-      .nav-links.open{display:flex;flex-direction:column}
-      .nav-links a{display:block;padding:13px 4px}
-      .nav-cta{margin-top:8px;text-align:center}
-      /* Keep the menu trigger flush with the right edge of the same header container. */
-      .nav-inner{position:relative}
-      .nav-inner>nav{width:0;height:0;flex:0 0 0}
-      .menu-toggle{display:grid;flex:0 0 44px;margin-left:auto;place-items:center}
-      .hero{grid-template-columns:1fr;gap:30px;min-height:0;padding:calc(var(--nav) + 74px) 0 70px}
-      .hero h1{font-size:clamp(46px,11vw,70px)}
-      .hero-description{font-size:15px}
-      .hero-meta{gap:12px 18px;margin-top:27px}
-      .visual{width:min(100%,490px);margin:0 auto;order:2}
-      .orbit-node{width:clamp(48px,14cqw,64px);height:clamp(48px,14cqw,64px);margin:clamp(-32px,-7cqw,-24px)}
-      .orbit-core{width:30%;height:auto;aspect-ratio:1;border-radius:30px}
-      .orbit-core span{font-size:clamp(58px,16cqw,82px)}
-      .core-caption{bottom:calc(50% - 22cqw);font-size:8px}
-      .visual-label.label-a{top:10%;right:0}.visual-label.label-b{bottom:10%;left:0}
-      .project-grid{grid-template-columns:1fr}
-      .project-card,.project-card:last-child{grid-column:auto;min-height:0}
-      .project-footer{margin-top:26px}
-      .detail-grid{grid-template-columns:1fr}
-      .stack-panel{grid-template-columns:1fr;gap:25px;padding:25px}
-      .about-grid{grid-template-columns:1fr;gap:32px}
-      .profile-card{max-width:none}
-      .contact-band{align-items:flex-start;flex-direction:column;padding:30px}
-      .footer-inner{align-items:flex-start;flex-direction:column}
-    }
-    @media(max-width:420px){
-      .container{width:calc(100% - 32px)}
-      .hero-actions .btn{width:100%}
-      .hero-meta{font-size:9px}
-      .principles-grid{grid-template-columns:1fr}
-      .project-card{padding:22px}
-    }
-    @media(prefers-reduced-motion:reduce){
-      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-      .reveal{opacity:1;transform:none}
-    }
-  </style>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="SuBZeRo home">
-        <span class="brand-mark"><img src="https://avatars.githubusercontent.com/u/136808934?v=4" alt="SuBZeRo profile picture" width="42" height="42"></span><span>SuBZeRo<small>INDEPENDENT DEVELOPER</small></span>
-      </a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">☰</button>
-      <nav aria-label="Main navigation">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/products/">Products</a></li><li><a href="#work">Featured</a></li>
-          <li><a href="#approach">Approach</a></li>
-          <li><a href="#technology">Technology</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a class="nav-cta" href="https://github.com/Dr-SuBZeRo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuBZeRo — Independent Android Developer</title><meta name="description" content="Privacy-first, offline Android apps built in India: MargiQ, CashQ, WalletQ and CertQ. No ads. No accounts.">
+<meta property="og:title" content="SuBZeRo — Independent Android Developer"><meta property="og:description" content="Privacy-first, offline Android apps built in India: MargiQ, CashQ, WalletQ and CertQ. No ads. No accounts."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e1512'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23e8f0e9' font-family='Georgia'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css"></head>
+<body><div id="progress"></div><header><div class="wrap"><nav>
+<a class="logo" href="./index.html">SuB<span>ZeRo</span></a>
+<button class="burger" id="burger" aria-label="Menu">☰</button>
+<div class="links" id="links">
+<a href="./products/index.html">Apps</a><a href="./index.html#try">Live demos</a><a href="./about/index.html">About me</a><a href="./privacy.html">Privacy</a>
+<button class="iconbtn" id="theme" aria-label="Toggle colour theme">◐</button>
+<a class="btn" href="https://github.com/Dr-SuBZeRo">GitHub ↗</a></div></nav></div></header><main>
+<div class="wrap hero">
+<div class="pc reveal in" aria-label="Developer workstation preview">
+<div class="winbar"><i></i><i></i><i></i><span>subzero@india: ~/android — zsh</span><b>● REC</b></div>
+<div class="pcbody">
+<aside class="tree"><p class="treetitle">EXPLORER</p>
+<p>▾ <b>Dr-SuBZeRo</b></p>
+<p>├─ 📁 MargiQ <span>v2.3.1</span></p>
+<p>├─ 📁 CashQ <span>v1.2.0</span></p>
+<p>├─ 📁 WalletQ <span>v1.0.1</span></p>
+<p>├─ 📁 CertQ <span>dev</span></p>
+<p>├─ 📄 README.md</p>
+<p>└─ 📄 LICENSE</p>
+<p class="branch">⎇ main* &nbsp; ✓ synced</p></aside>
+<div class="editor">
+<div class="tabs"><span class="on">MargiQ.kt</span><span>CashQ.kt</span><span>README.md</span></div>
+<pre class="code"><code><span class="ln">1</span> <span class="kw">class</span> <span class="ty">IndependentDeveloper</span> {
+<span class="ln">2</span>   <span class="kw">val</span> base = <span class="st">"India"</span>
+<span class="ln">3</span>   <span class="kw">val</span> stack = listOf(<span class="st">"Kotlin"</span>, <span class="st">"Compose"</span>)
+<span class="ln">4</span>   <span class="kw">val</span> ads = <span class="kw">false</span> <span class="cm">// always</span>
+<span class="ln">5</span>   <span class="kw">fun</span> <span class="fn">ship</span>() = apps.filter { it.helpsPeople }
+<span class="ln">6</span> }</code></pre>
+<div class="term"><p><span class="prompt">$</span> <span id="typed"></span><span class="caret"></span></p>
+<p class="tout" id="tout">✓ BUILD SUCCESSFUL · 4 apps · 0 trackers</p></div>
+</div></div>
+<div class="statusbar"><span>⎇ main</span><span>Kotlin</span><span>UTF-8</span><span class="grow"></span><span>Open Source</span><span>♥ independent</span></div>
+</div>
 
-  <main id="main">
-    <div class="container" id="top">
-      <section class="hero">
-        <div class="hero-copy">
-          <div class="availability reveal"><span class="pulse-dot"></span> BUILDING INDEPENDENTLY · INDIA</div>
-          <p class="eyebrow reveal">ANDROID DEVELOPMENT · OPEN SOURCE</p>
-          <h1 class="reveal"><span class="line">Software with</span><span class="line gradient">purpose.</span><span class="line">Built with care.</span></h1>
-          <p class="hero-description reveal">I’m SuBZeRo — an independent Android developer focused on practical tools, thoughtful interfaces and software that respects the people using it.</p>
-          <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#work">Explore my work <span>↓</span></a>
-            <a class="btn btn-secondary" href="https://github.com/Dr-SuBZeRo" target="_blank" rel="noopener noreferrer">View GitHub <span>↗</span></a>
-          </div>
-          <div class="hero-meta reveal"><span><b>01</b> Privacy first</span><span><b>02</b> Offline minded</span><span><b>03</b> No ads</span></div>
-        </div>
+<p class="eyebrow reveal in">Independent Android developer · India</p>
+<h1>Software with purpose. <em>Built with care.</em></h1>
+<p class="lede">I'm SuBZeRo. I build small, practical Android apps for <span class="rot" id="rot">pharmacies</span> — offline-first, privacy-first, and free of ads, accounts and tracking. The kind of tools I wanted to exist, so I made them.</p>
+<div class="hero-cta"><a class="btn solid" href="products/index.html">See the apps ↓</a><a class="btn" href="#try">Try the live demos</a><a class="btn" href="about/index.html">About me</a></div>
+<div class="stats"><div class="stat"><b data-count="7">0</b><span>projects in the open</span></div>
+<div class="stat"><b data-count="3">0</b><span>released &amp; downloadable</span></div>
+<div class="stat"><b data-count="0">0</b><span>ads, trackers, accounts</span></div>
+<div class="stat"><b>100%</b><span>your data stays on-device</span></div></div></div>
+<div class="marquee" aria-hidden="true"><div>Offline-first · No ads · No accounts · Open source · Kotlin · Jetpack Compose · Made in India · Offline-first · No ads · No accounts · Open source · Kotlin · Jetpack Compose · Made in India ·&nbsp;</div></div>
+<section id="work"><div class="wrap"><p class="eyebrow">Selected work</p><h2>Small tools. Real-world utility.</h2>
+<p class="sub">Each app solves one job properly, for a specific person. Open any app for its full page, live demo, download and privacy policy.</p>
+<div class="filters"><button class="chip on" data-f="all">All four</button><button class="chip" data-f="released">Released</button><button class="chip" data-f="dev">In development</button></div>
+<div class="grid"><article class="app reveal" data-st="released">
+<div class="top"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/MargiQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="MargiQ icon" loading="lazy"><div><h3>MargiQ</h3><span class="ver" data-release-repo="Dr-SuBZeRo/MargiQ">Latest release · v2.3.1</span></div></div>
+<p class="cat">Commercial pricing & profitability</p><p>A pricing and profitability toolkit for Indian pharmacies, retailers, stockists and distributors. Understand actual stock cost and compare supplier offers with tax-aware calculations.</p>
+<div class="row"><a class="btn solid" href="./products/margiq/index.html">Explore MargiQ →</a>
+<a class="btn" href="./products/margiq/downloads/index.html">Download</a></div></article><article class="app reveal" data-st="released">
+<div class="top"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/CashQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="CashQ icon" loading="lazy"><div><h3>CashQ</h3><span class="ver" data-release-repo="Dr-SuBZeRo/CashQ">Latest release · v1.2.0</span></div></div>
+<p class="cat">Indian Rupee cash counter</p><p>A precise cash-counting utility for Indian notes and coins, with saved sessions, clear denomination breakdowns and easy-to-share summaries.</p>
+<div class="row"><a class="btn solid" href="./products/cashq/index.html">Explore CashQ →</a>
+<a class="btn" href="./products/cashq/downloads/index.html">Download</a></div></article><article class="app reveal" data-st="released">
+<div class="top"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/WalletQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="WalletQ icon" loading="lazy"><div><h3>WalletQ</h3><span class="ver" data-release-repo="Dr-SuBZeRo/WalletQ">Latest release · v1.1.0</span></div></div>
+<p class="cat">Personal finance & money management</p><p>A local-first personal finance application with independent profiles, account and transaction workflows, a double-entry ledger, budgets and financial reports.</p>
+<div class="row"><a class="btn solid" href="./products/walletq/index.html">Explore WalletQ →</a>
+<a class="btn" href="./products/walletq/downloads/index.html">Download</a></div></article><article class="app reveal" data-st="dev">
+<div class="top"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/CertQ/main/assets/branding/icon/icon.png" alt="CertQ icon" loading="lazy"><div><h3>CertQ</h3><span class="ver" data-release-repo="Dr-SuBZeRo/CertQ">Latest release · v0.1.0-dev</span></div></div>
+<p class="cat">Medical certificate management</p><p>An offline-first Android application for medical practitioners, clinics and hospitals in India, with nine dedicated certificate workflows, patient and practice management, and PDF output.</p>
+<div class="row"><a class="btn solid" href="./products/certq/index.html">Explore CertQ →</a>
+<a class="btn" href="./products/certq/downloads/index.html">Download</a></div></article></div></div></section>
+<section id="try"><div class="wrap"><p class="eyebrow">Don't take my word for it</p>
+<h2>“Buy 10, get 2 free.”<br>What's your real cost?</h2>
+<p class="sub">The working MargiQ model, right here. Drag the sliders — schemes, GST and ITC change what a unit truly costs.</p>
+<div class="demo"><div class="demo-grid"><div>
+<label>Purchase price per unit, before GST — <span class="val" id="v-ptr"></span></label><input type="range" id="ptr" min="10" max="1000" value="120" step="5">
+<label>MRP per unit, GST included — <span class="val" id="v-mrp"></span></label><input type="range" id="mrp" min="20" max="2000" value="180" step="5">
+<label>GST rate — <span class="val" id="v-gst"></span></label><input type="range" id="gst" min="0" max="28" value="12">
+<label>Scheme: buy <span class="val" id="v-buy"></span>, get <span class="val" id="v-free"></span> free</label>
+<input type="range" id="buy" min="1" max="50" value="10"><input type="range" id="free" min="0" max="20" value="2" aria-label="Free units">
+<label>Supplier cash discount — <span class="val" id="v-disc"></span></label><input type="range" id="disc" min="0" max="20" value="2" step="0.5">
+<p class="note">Simplified illustration: eligible ITC is treated as fully recoverable. The app handles tax-inclusive/exclusive modes, pack sizes, comparisons and history.</p></div>
+<div class="result" aria-live="polite"><p class="eyebrow">True cost per unit</p><div class="big" id="r-cost">—</div>
+<div class="kv"><span>You actually receive</span><b id="r-units">—</b></div>
+<div class="kv"><span>Net selling price (ex-GST)</span><b id="r-net">—</b></div>
+<div class="kv"><span>Profit per unit</span><b id="r-profit">—</b></div>
+<div class="kv"><span>Margin on selling price</span><b id="r-margin">—</b></div></div></div></div>
+<p style="margin-top:18px"><a class="btn solid" href="products/margiq/index.html">Open the MargiQ page →</a></p></div></section>
+<section><div class="wrap"><p class="eyebrow">One more, because it's fun</p><h2>Count the till, CashQ-style.</h2>
+<p class="sub">Tap + on each denomination. CashQ does this on your phone with saved sessions and shareable summaries.</p>
+<div class="denoms" id="denoms"></div><div class="total">Total: <span id="cash-total">₹0</span></div>
+<p><button class="btn" id="cash-reset">Reset count</button></p>
+<p><a class="btn solid" href="products/cashq/index.html">Open the CashQ page →</a></p></div></section>
 
-        <div class="visual reveal" aria-label="Animated illustration showing three independent Android applications around the SuBZeRo developer mark">
-          <div class="visual-grid"></div><div class="visual-scan"></div>
-          <div class="orbit"></div><div class="orbit orbit-two"></div>
-          <div class="orbit orbit-apps">
-            <div class="orbit-node one"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/MargiQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="MargiQ app icon" width="72" height="72"></div>
-            <div class="orbit-node two"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/CashQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="CashQ app icon" width="72" height="72"></div>
-            <div class="orbit-node three"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/WalletQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="WalletQ app icon" width="72" height="72"></div>
-          </div>
-          <div class="orbit-core"><img src="https://avatars.githubusercontent.com/u/136808934?v=4" alt="SuBZeRo profile picture" width="148" height="148"></div>
-          <div class="core-caption">DESIGN · BUILD · REFINE</div>
-          <div class="visual-label label-a"><strong>3</strong> released apps</div>
-          <div class="visual-label label-b">PRIVACY <strong>●</strong> BY DESIGN</div>
-        </div>
-      </section>
-    </div>
+<section id="opensource"><div class="wrap">
+<p class="eyebrow">Free &amp; open source, in the open</p>
+<h2>One developer. One PC.<br>Everything on GitHub.</h2>
+<p class="sub">No company, no investors, no growth team. Just a desk in India, a keyboard, and repositories anyone can read, fork and verify. That is the whole business model — and it is free.</p>
+<div class="devgrid">
+<div class="panel reveal"><div class="winbar"><i></i><i></i><i></i><span>github.com/Dr-SuBZeRo</span></div>
+<div class="panelbody"><p class="mono muted">Contribution activity — shipping in public</p>
+<div class="graph" id="graph" aria-hidden="true"></div>
+<div class="graphkey"><span>Less</span><i class="g0"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><span>More</span></div>
+<ul class="commits">
+<li><span class="dot"></span><b>MargiQ v2.3.1</b> — backup/restore, F-Droid readiness</li>
+<li><span class="dot"></span><b>CertQ</b> — nine certificate workflows, PDF output</li>
+<li><span class="dot"></span><b>WalletQ v1.1.0</b> — profiles, ledger, encrypted backup</li>
+<li><span class="dot"></span><b>CashQ v1.2.0</b> — sessions, denomination modes</li></ul></div></div>
+<div class="panel reveal"><div class="winbar"><i></i><i></i><i></i><span>~/Dr-SuBZeRo — tree</span></div>
+<div class="panelbody"><pre class="treebig">Dr-SuBZeRo/
+├── <a href="products/margiq/index.html">MargiQ/</a>      <span># GST · ITC · margin</span>
+│   ├── app/         <span># Kotlin + Compose</span>
+│   └── releases/    <span># free APK</span>
+├── <a href="products/cashq/index.html">CashQ/</a>       <span># rupee cash counter</span>
+├── <a href="products/walletq/index.html">WalletQ/</a>     <span># offline finance</span>
+├── <a href="products/certq/index.html">CertQ/</a>       <span># medical certificates</span>
+├── README.md        <span># start here</span>
+└── LICENSE          <span># open source</span>
 
-    <section class="section" id="work">
-      <div class="container">
-        <div class="section-head reveal">
-          <div><p class="eyebrow">SELECTED WORK</p><h2>Small tools.<br><span class="accent">Real-world utility.</span></h2></div>
-          <p>Each application has a clear purpose. I build around real workflows, keep the experience focused and make development progress visible.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project-card reveal" style="--card-glow:rgba(0,198,150,.15)">
-            <div class="project-top">
-              <div class="project-icon"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/MargiQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="MargiQ icon" width="72" height="72" loading="lazy"></div>
-              <span class="project-status live" data-release-repo="Dr-SuBZeRo/MargiQ">Latest release · v2.3.1</span>
-            </div>
-            <h3>MargiQ</h3><p class="project-subtitle">COMMERCIAL PRICING & PROFITABILITY</p>
-            <p class="project-description">A pricing and profitability toolkit for Indian pharmacies, retailers, stockists and distributors. Understand actual stock cost and compare supplier offers with tax-aware calculations.</p>
-            <ul class="feature-list"><li>Profit & margin</li><li>GST / ITC</li><li>Supplier comparison</li><li>Free-stock offers</li><li>Calculation history</li><li>Share reports</li></ul>
-            <div class="project-footer"><a class="project-link" href="/products/margiq/">Product details <span>↗</span></a><span class="project-version">ANDROID · KOTLIN</span></div>
-            <div class="project-footer" style="padding-top:12px;margin-top:0"><a class="project-link" href="https://github.com/Dr-SuBZeRo/MargiQ/releases/latest" target="_blank" rel="noopener noreferrer">Download latest release <span>↓</span></a></div>
-          </article>
-
-          <article class="project-card reveal" style="--card-glow:rgba(255,173,49,.13)">
-            <div class="project-top">
-              <div class="project-icon"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/CashQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="CashQ icon" width="72" height="72" loading="lazy"></div>
-              <span class="project-status live" data-release-repo="Dr-SuBZeRo/CashQ">Latest release · v1.2.0</span>
-            </div>
-            <h3>CashQ</h3><p class="project-subtitle">INDIAN RUPEE CASH COUNTER</p>
-            <p class="project-description">A precise cash-counting utility for Indian notes and coins, with saved sessions, clear denomination breakdowns and easy-to-share summaries.</p>
-            <ul class="feature-list"><li>Live totals</li><li>Notes & coins</li><li>Saved sessions</li><li>History</li><li>Share summaries</li><li>Light / dark themes</li></ul>
-            <div class="project-footer"><a class="project-link" href="/products/cashq/">Product details <span>↗</span></a><span class="project-version">ANDROID · KOTLIN</span></div>
-            <div class="project-footer" style="padding-top:12px;margin-top:0"><a class="project-link" href="/products/cashq/downloads/">All versions & downloads <span>↓</span></a></div>
-          </article>
-
-          <article class="project-card reveal" style="--card-glow:rgba(77,145,255,.15)">
-            <div class="project-top">
-              <div class="project-icon"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/WalletQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="WalletQ icon" width="72" height="72" loading="lazy"></div>
-              <span class="project-status live" data-release-repo="Dr-SuBZeRo/WalletQ">Latest release · v1.0.1</span>
-            </div>
-            <h3>WalletQ</h3><p class="project-subtitle">PERSONAL FINANCE & MONEY MANAGEMENT</p>
-            <p class="project-description">A local-first personal finance application with independent profiles, account and transaction workflows, a double-entry ledger, budget foundations and financial reports.</p>
-            <ul class="feature-list"><li>Personal finance</li><li>Household model</li><li>Multi-currency</li><li>Ledger foundations</li><li>Offline-first</li><li>Open source</li></ul>
-            <div class="project-footer"><a class="project-link" href="/products/walletq/">Product details <span>↗</span></a><span class="project-version">ANDROID · KOTLIN</span></div>
-            <div class="project-footer" style="padding-top:12px;margin-top:0"><a class="project-link" href="/products/walletq/downloads/">All versions & downloads <span>↓</span></a></div>
-          </article>
-          <article class="project-card reveal" style="--card-glow:rgba(32,167,207,.13)">
-            <div class="project-top">
-              <div class="project-icon"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/CertQ/main/assets/branding/icon/icon.png" alt="CertQ icon" width="72" height="72" loading="lazy"></div>
-              <span class="project-status build">v0.1.0-dev · debug pre-release</span>
-            </div>
-            <h3>CertQ</h3><p class="project-subtitle">MEDICAL CERTIFICATE MANAGEMENT</p>
-            <p class="project-description">An offline-first Android application for medical practitioners, clinics and hospitals in India, with nine dedicated certificate workflows, patient and practice management, certificate issuance and PDF output. A development/debug pre-release is available for evaluation.</p>
-            <ul class="feature-list"><li>Institute & doctor management</li><li>Patient records</li><li>Nine certificate workflows</li><li>Certificate Experience redesign</li><li>Clinical Bento interface</li><li>v0.1.0-dev pre-release</li></ul>
-            <div class="project-footer"><a class="project-link" href="/certq/">Product details <span>↗</span></a><span class="project-version">ANDROID · KOTLIN</span></div>
-            <div class="project-footer" style="padding-top:12px;margin-top:0"><a class="project-link" href="https://github.com/Dr-SuBZeRo/CertQ">Source repository <span>↗</span></a></div>
-          </article>
-        </div>
-        <div style="display:flex;justify-content:center;margin-top:30px"><a class="btn btn-primary" href="/products/">Browse all products & applications <span>↗</span></a></div>
-      </div>
-    </section>
-
-    <section class="section" id="approach">
-      <div class="container">
-        <div class="section-head reveal">
-          <div><p class="eyebrow">ENGINEERING PRINCIPLES</p><h2>Intentional by<br><span class="accent">default.</span></h2></div>
-          <p>Technology should serve the user, not extract attention or data. These principles guide product decisions from architecture to interface.</p>
-        </div>
-        <div class="detail-grid">
-          <article class="detail-card reveal"><span class="number">01 / PRIVACY</span><h3>Your data stays yours.</h3><p>Apps are designed to avoid unnecessary data collection and external dependencies.</p><ul><li>No advertising or analytics SDKs by design</li><li>No mandatory registration or phone number</li><li>Local storage for core application data</li></ul></article>
-          <article class="detail-card reveal"><span class="number">02 / OFFLINE-FIRST</span><h3>Useful without a connection.</h3><p>Core workflows should remain dependable even when the network is unavailable.</p><ul><li>Local-first application architecture</li><li>No mandatory cloud account for core use</li><li>Network access kept out of essential workflows where possible</li></ul></article>
-          <article class="detail-card reveal"><span class="number">03 / ACCESSIBILITY</span><h3>Clear, focused interfaces.</h3><p>Interfaces prioritise readable information, predictable navigation and practical everyday use.</p><ul><li>Responsive layouts and touch-friendly controls</li><li>Light and dark appearance where supported</li><li>Careful empty, error and confirmation states</li></ul></article>
-          <article class="detail-card reveal"><span class="number">04 / TRANSPARENCY</span><h3>Open development.</h3><p>Project repositories make implementation, progress and feedback visible.</p><ul><li>Public source repositories</li><li>Documented development milestones</li><li>Issues and feature discussions on GitHub</li></ul></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="technology">
-      <div class="container">
-        <div class="section-head reveal">
-          <div><p class="eyebrow">TOOLS & PRACTICE</p><h2>Native Android.<br><span class="accent">Thoughtful engineering.</span></h2></div>
-          <p>I focus on native Android development and maintainable foundations that can grow without adding unnecessary complexity.</p>
-        </div>
-        <div class="stack-panel reveal">
-          <div class="stack-copy"><h3>Modern Android development</h3><p>Kotlin and Jetpack Compose are the foundation of my current Android projects. The apps use local persistence and structured application layers where appropriate, with tests around important domain logic.</p></div>
-          <div class="stack-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Room / SQLite</span><span>DataStore</span><span>MVVM</span><span>Clean Architecture</span><span>Coroutines & Flow</span><span>JUnit</span><span>GitHub</span><span>Gradle</span><span>Android SDK</span></div>
-        </div>
-        <div class="principles-grid">
-          <article class="principle reveal"><span class="symbol">⌘</span><h3>Purposeful scope</h3><p>Build the workflow that solves the problem. Avoid feature bloat.</p></article>
-          <article class="principle reveal"><span class="symbol">◇</span><h3>Reliable logic</h3><p>Keep important calculations testable and separate from the UI.</p></article>
-          <article class="principle reveal"><span class="symbol">▤</span><h3>Maintainable code</h3><p>Prefer clear structure, explicit decisions and incremental delivery.</p></article>
-          <article class="principle reveal"><span class="symbol">↗</span><h3>Iterative releases</h3><p>Refine based on testing, feedback and real usage.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="profile-card reveal">
-          <div class="profile-photo"><img src="https://avatars.githubusercontent.com/u/136808934?v=4" alt="SuBZeRo GitHub profile avatar" width="116" height="116" loading="lazy"></div>
-          <h3>SuBZeRo</h3><p>Independent Android Developer</p>
-          <a class="github-handle" href="https://github.com/Dr-SuBZeRo" target="_blank" rel="noopener noreferrer">@Dr-SuBZeRo ↗</a>
-        </div>
-        <div class="about-copy reveal">
-          <p class="eyebrow">A LITTLE ABOUT ME</p>
-          <h2>Independent in direction. Careful in execution.</h2>
-          <p>I’m an independent developer building Android applications around practical needs. My work combines product thinking, interface design and engineering — with a consistent focus on privacy, offline usability and long-term maintainability.</p>
-          <p>I share project source code, development notes and release updates publicly. Each application has its own identity and roadmap, while being developed under the same creator identity: SuBZeRo.</p>
-          <div class="about-facts"><span>BASED IN INDIA</span><span>ANDROID · KOTLIN</span><span>INDEPENDENT BUILDER</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="contact-band reveal">
-          <div><p class="eyebrow">LET’S CONNECT</p><h2>Have an idea, suggestion<br>or found an issue?</h2><p>Open a discussion or report an issue through the relevant project repository.</p></div>
-          <a class="btn btn-primary" href="https://github.com/Dr-SuBZeRo" target="_blank" rel="noopener noreferrer">Connect on GitHub <span>↗</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div><span class="footer-brand">SuBZeRo</span> <span>· Independent Android Developer · © <span id="year">2026</span></span></div>
-      <div class="footer-links"><a href="https://github.com/Dr-SuBZeRo" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/privacy.html">Privacy</a><a href="#top">Back to top ↑</a></div>
-    </div>
-  </footer>
-
-  <script>
-    (function(){
-      "use strict";
-      var toggle=document.getElementById("menu-toggle");
-      var links=document.getElementById("nav-links");
-      function closeMenu(){links.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation");toggle.textContent="☰";}
-      toggle.addEventListener("click",function(){
-        var open=toggle.getAttribute("aria-expanded")==="true";
-        if(open){closeMenu();}else{links.classList.add("open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation");toggle.textContent="×";}
-      });
-      links.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu();});
-      document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
-      window.addEventListener("resize",function(){if(window.innerWidth>760)closeMenu();},{passive:true});
-      var year=document.getElementById("year");if(year)year.textContent=String(new Date().getFullYear());
-      var items=document.querySelectorAll(".reveal");
-      if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){items.forEach(function(el){el.classList.add("visible");});return;}
-      var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}});},{threshold:.12,rootMargin:"0px 0px -35px 0px"});
-      items.forEach(function(el){observer.observe(el);});
-    })();
-  </script>
-<script src="/assets/release-versions.js" defer></script>
-</body>
-</html>
+4 directories, 0 trackers, 0 ads</pre>
+<div class="keys"><kbd>git</kbd><kbd>clone</kbd><kbd>fork</kbd><kbd>★ star</kbd><kbd>⎇ branch</kbd></div>
+<p><a class="btn solid" href="https://github.com/Dr-SuBZeRo">Explore the repositories ↗</a></p>
+</div></div></div></div></section>
+<section id="catalogue"><div class="wrap"><p class="eyebrow">Complete catalogue</p>
+<h2>Also in the workshop</h2>
+<p class="sub">The full SuBZeRo catalogue is seven projects. These three are earlier-stage or desktop tools — discoverable here, with their existing product, download and privacy pages preserved.</p>
+<div class="grid"><article class="app reveal"><p class="cat">Android · in development</p><h3>StockQ</h3><p>Offline-first inventory and business operations for Indian retailers, wholesalers and shopkeepers — catalogue, SKU/barcode, stock movement, suppliers and reorder recommendations. No published release yet.</p>
+<div class="row"><a class="btn solid" href="./products/stockq/index.html">Product page →</a>
+<a class="btn" href="./products/stockq/downloads/index.html">Downloads</a>
+<a class="btn" href="./privacy/stockq.html">Privacy</a></div></article><article class="app reveal"><p class="cat">Android · foundation stage</p><h3>ClinicQ</h3><p>Clinic operations direction: dashboard, appointments, patient directory, queue and follow-ups, prescriptions and finance — local-first, privacy-reviewed. Planned workflows, not yet clinically validated.</p>
+<div class="row"><a class="btn solid" href="./products/clinicq/index.html">Product page →</a>
+<a class="btn" href="./products/clinicq/downloads/index.html">Downloads</a>
+<a class="btn" href="./privacy/clinicq.html">Privacy</a></div></article><article class="app reveal"><p class="cat">Windows · PowerShell toolkit</p><h3>Environment Deep Cleaner</h3><p>Windows 11 Deep Cleaner and Developer Environment Deep Cleaner for temporary files, IDE logs and build caches — with preview, confirmation and reports. Apache License 2.0.</p>
+<div class="row"><a class="btn solid" href="./products/environment-deep-cleaner/index.html">Product page →</a>
+<a class="btn" href="./products/environment-deep-cleaner/downloads/index.html">Downloads</a>
+<a class="btn" href="./privacy/environment-deep-cleaner.html">Privacy</a></div></article></div></div></section>
+<section id="principles"><div class="wrap"><p class="eyebrow">Engineering principles</p><h2>Intentional, by default.</h2>
+<p class="sub">Technology should serve the user, not extract attention or data. These are constraints I design against.</p>
+<div class="principles">
+<div class="pr reveal"><span class="no">01 / Privacy</span><h3>Your data stays yours</h3><p>No advertising or analytics SDKs. No mandatory registration. Local storage for core data.</p></div>
+<div class="pr reveal"><span class="no">02 / Offline-first</span><h3>Useful without a connection</h3><p>Core workflows stay dependable in a shop with one bar of signal.</p></div>
+<div class="pr reveal"><span class="no">03 / Clarity</span><h3>Interfaces that respect you</h3><p>Readable information, predictable navigation, honest empty and error states.</p></div>
+<div class="pr reveal"><span class="no">04 / Transparency</span><h3>Open development</h3><p>Public source and issues discussed in the open. Read exactly what the app does.</p></div>
+</div></div></section></main><footer><div class="wrap">
+<div class="footgrid">
+<div><a class="logo" href="./index.html">SuB<span>ZeRo</span></a><p>Based in India · Android · Kotlin<br>Independent builder, careful in execution.</p></div>
+<div><h4>Apps</h4><a href="./products/margiq/index.html">MargiQ</a><br><a href="./products/cashq/index.html">CashQ</a><br><a href="./products/walletq/index.html">WalletQ</a><br><a href="./products/certq/index.html">CertQ</a><br></div>
+<div><h4>Downloads</h4><a href="./products/margiq/downloads/index.html">MargiQ v2.3.1</a><br><a href="./products/cashq/downloads/index.html">CashQ v1.2.0</a><br><a href="./products/walletq/downloads/index.html">WalletQ v1.1.0</a><br><a href="./products/certq/downloads/index.html">CertQ v0.1.0-dev</a><br></div>
+<div><h4>Workshop</h4><a href="./products/stockq/index.html">StockQ</a><br><a href="./products/clinicq/index.html">ClinicQ</a><br><a href="./products/environment-deep-cleaner/index.html">Environment Deep Cleaner</a></div>
+<div><h4>More</h4><a href="./about/index.html">About me</a><br><a href="./privacy.html">Privacy policies</a><br><a href="https://github.com/Dr-SuBZeRo">GitHub ↗</a></div>
+</div><p class="fine">© <span id="year"></span> SuBZeRo · Built with Kotlin, Jetpack Compose and patience. No ads. No trackers. This site sets no cookies.</p>
+</div></footer><button id="top" aria-label="Back to top">↑</button>
+<script src="./assets/app.js"></script><script src="./assets/release-versions.js"></script></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CertQ — Medical certificate management | SuBZeRo</title><meta name="description" content="An offline-first Android application for medical practitioners, clinics and hospitals in India, with nine dedicated certificate workflows, patient and practice management, and PDF output.">
+<meta property="og:title" content="CertQ — Medical certificate management | SuBZeRo"><meta property="og:description" content="An offline-first Android application for medical practitioners, clinics and hospitals in India, with nine dedicated certificate workflows, patient and practice management, and PDF output."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e1512'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23e8f0e9' font-family='Georgia'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><div id="progress"></div><header><div class="wrap"><nav>
+<a class="logo" href="../../index.html">SuB<span>ZeRo</span></a>
+<button class="burger" id="burger" aria-label="Menu">☰</button>
+<div class="links" id="links">
+<a href="../../products/index.html">Apps</a><a href="../../index.html#try">Live demos</a><a href="../../about/index.html">About me</a><a href="../../privacy.html">Privacy</a>
+<button class="iconbtn" id="theme" aria-label="Toggle colour theme">◐</button>
+<a class="btn" href="https://github.com/Dr-SuBZeRo">GitHub ↗</a></div></nav></div></header><main>
+<div class="wrap hero small"><div class="apphead"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/CertQ/main/assets/branding/icon/icon.png" alt="CertQ icon">
+<div><p class="eyebrow">Medical certificate management · v0.1.0-dev</p><h1>CertQ</h1><p class="tagline">Certificates, without the paperwork pile.</p></div></div>
+<p class="lede">An offline-first Android application for medical practitioners, clinics and hospitals in India, with nine dedicated certificate workflows, patient and practice management, and PDF output.</p><p class="sub"><b>Built for:</b> Medical practitioners, clinics and hospitals issuing certificates in India.</p>
+<div class="hero-cta"><a class="btn solid" href="downloads/index.html">Download CertQ ↓</a>
+<a class="btn" href="https://github.com/Dr-SuBZeRo/CertQ">Source on GitHub ↗</a>
+<a class="btn" href="../../privacy/certq.html">Privacy policy</a></div>
+<div class="clonebar"><span class="prompt">$</span> git clone https://github.com/Dr-SuBZeRo/CertQ.git <button class="copy" data-copy="git clone https://github.com/Dr-SuBZeRo/CertQ.git">copy</button></div>
+<div class="subnav"><a href="#features">Features</a><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div></div>
+<section id="features"><div class="wrap"><p class="eyebrow">Features</p><h2>What CertQ does</h2><div class="featgrid"><div class="feat reveal"><h3>Nine certificate workflows</h3><p>Dedicated flows for common certificate types, not one generic form.</p></div><div class="feat reveal"><h3>Institute & doctor management</h3><p>Practice details kept ready, so certificates are consistent every time.</p></div><div class="feat reveal"><h3>Patient records</h3><p>Local patient management tied to issuance history.</p></div><div class="feat reveal"><h3>PDF output</h3><p>Clean, professional certificates ready to print or share.</p></div><div class="feat reveal"><h3>Clinical interface</h3><p>A focused bento-style layout designed for busy OPD days.</p></div><div class="feat reveal"><h3>Offline-first & private</h3><p>Patient data stays on-device. No ads, no account, no cloud dependency.</p></div></div></div></section>
+<section id="demo"><div class="wrap"><p class="eyebrow">Try it here</p><h2>A working taste of CertQ</h2>
+<p class="sub">Runs entirely in your browser. Nothing you enter leaves this page.</p><div class="demo"><div class="demo-grid"><div>
+<label>Patient name</label><input class="text" id="cert-name" value="A. Kumar" maxlength="40">
+<label>Certificate type</label><select class="text" id="cert-type">
+<option>Medical Fitness Certificate</option><option>Sick Leave Certificate</option><option>Medical Certificate for School</option><option>Disability Certificate</option></select>
+<label>Rest / leave days — <span class="val" id="v-days"></span></label><input type="range" id="cert-days" min="0" max="30" value="3">
+<p class="note">Live preview only — nothing is saved or sent. CertQ generates the real PDF on-device.</p></div>
+<div class="cert" aria-live="polite"><p class="eyebrow">Preview</p><h3 id="cert-title"></h3>
+<p>This is to certify that <b id="cert-pname"></b> was examined and <span id="cert-line"></span>.</p>
+<p class="sig">Doctor's signature<br><span class="note">Generated offline with CertQ</span></p></div></div></div>
+<p style="margin-top:18px"><a class="btn solid" href="downloads/index.html">Get the full app ↓</a></p></div></section>
+<section id="how"><div class="wrap"><p class="eyebrow">How it works</p><h2>Three steps, no account</h2><ol class="steps"><li class="reveal"><b>Step 1</b><p>Set up your institute and doctor profile once.</p></li><li class="reveal"><b>Step 2</b><p>Pick a certificate workflow and patient.</p></li><li class="reveal"><b>Step 3</b><p>Generate the PDF and issue — in minutes, not paperwork.</p></li></ol></div></section>
+<section id="faq"><div class="wrap"><p class="eyebrow">Questions</p><h2>CertQ FAQ</h2><details><summary>Is CertQ ready for daily clinical use?</summary><p>It's a development pre-release for evaluation. Feedback from practitioners is shaping the stable release.</p></details><details><summary>Where is patient data stored?</summary><p>On the device, offline-first by design.</p></details><details><summary>What output does it produce?</summary><p>Professional PDF certificates ready to print or share.</p></details></div></section>
+<section><div class="wrap"><p class="eyebrow">More from SuBZeRo</p><h2>Same promise, other jobs</h2><div class="grid"><article class="app reveal" data-st="released">
+<div class="top"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/MargiQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="MargiQ icon" loading="lazy"><div><h3>MargiQ</h3><span class="ver" data-release-repo="Dr-SuBZeRo/MargiQ">Latest release · v2.3.1</span></div></div>
+<p class="cat">Commercial pricing & profitability</p><p>A pricing and profitability toolkit for Indian pharmacies, retailers, stockists and distributors. Understand actual stock cost and compare supplier offers with tax-aware calculations.</p>
+<div class="row"><a class="btn solid" href="../../products/margiq/index.html">Explore MargiQ →</a>
+<a class="btn" href="../../products/margiq/downloads/index.html">Download</a></div></article><article class="app reveal" data-st="released">
+<div class="top"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/CashQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="CashQ icon" loading="lazy"><div><h3>CashQ</h3><span class="ver" data-release-repo="Dr-SuBZeRo/CashQ">Latest release · v1.2.0</span></div></div>
+<p class="cat">Indian Rupee cash counter</p><p>A precise cash-counting utility for Indian notes and coins, with saved sessions, clear denomination breakdowns and easy-to-share summaries.</p>
+<div class="row"><a class="btn solid" href="../../products/cashq/index.html">Explore CashQ →</a>
+<a class="btn" href="../../products/cashq/downloads/index.html">Download</a></div></article><article class="app reveal" data-st="released">
+<div class="top"><img src="https://raw.githubusercontent.com/Dr-SuBZeRo/WalletQ/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="WalletQ icon" loading="lazy"><div><h3>WalletQ</h3><span class="ver" data-release-repo="Dr-SuBZeRo/WalletQ">Latest release · v1.1.0</span></div></div>
+<p class="cat">Personal finance & money management</p><p>A local-first personal finance application with independent profiles, account and transaction workflows, a double-entry ledger, budgets and financial reports.</p>
+<div class="row"><a class="btn solid" href="../../products/walletq/index.html">Explore WalletQ →</a>
+<a class="btn" href="../../products/walletq/downloads/index.html">Download</a></div></article></div></div></section></main><footer><div class="wrap">
+<div class="footgrid">
+<div><a class="logo" href="../../index.html">SuB<span>ZeRo</span></a><p>Based in India · Android · Kotlin<br>Independent builder, careful in execution.</p></div>
+<div><h4>Apps</h4><a href="../../products/margiq/index.html">MargiQ</a><br><a href="../../products/cashq/index.html">CashQ</a><br><a href="../../products/walletq/index.html">WalletQ</a><br><a href="../../products/certq/index.html">CertQ</a><br></div>
+<div><h4>Downloads</h4><a href="../../products/margiq/downloads/index.html">MargiQ v2.3.1</a><br><a href="../../products/cashq/downloads/index.html">CashQ v1.2.0</a><br><a href="../../products/walletq/downloads/index.html">WalletQ v1.1.0</a><br><a href="../../products/certq/downloads/index.html">CertQ v0.1.0-dev</a><br></div>
+<div><h4>Workshop</h4><a href="../../products/stockq/index.html">StockQ</a><br><a href="../../products/clinicq/index.html">ClinicQ</a><br><a href="../../products/environment-deep-cleaner/index.html">Environment Deep Cleaner</a></div>
+<div><h4>More</h4><a href="../../about/index.html">About me</a><br><a href="../../privacy.html">Privacy policies</a><br><a href="https://github.com/Dr-SuBZeRo">GitHub ↗</a></div>
+</div><p class="fine">© <span id="year"></span> SuBZeRo · Built with Kotlin, Jetpack Compose and patience. No ads. No trackers. This site sets no cookies.</p>
+</div></footer><button id="top" aria-label="Back to top">↑</button>
+<script src="../../assets/app.js"></script><script src="../../assets/release-versions.js"></script></body></html>
