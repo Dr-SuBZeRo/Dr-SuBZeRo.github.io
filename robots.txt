@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://dr-subzero.github.io/sitemap.xml
