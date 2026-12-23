@@ -367,11 +367,19 @@ document.addEventListener("click",e=>{if(e.target.closest(".btn,#taskbar a"))bli
 
 /* window controls: close / minimize / maximize actually work */
 const pcEl=$(".pc");
-if(pcEl){const dots=pcEl.querySelectorAll(".winbar i");
+if(pcEl){const labels=["Close window","Minimize window","Maximize window"];
+const dots=[...pcEl.querySelectorAll(".winbar i")].map((dot,i)=>{
+const btn=document.createElement("button");btn.type="button";btn.className="winbtn";
+btn.setAttribute("aria-label",labels[i]);btn.title=labels[i];
+dot.replaceWith(btn);return btn});
 if(dots[0])dots[0].addEventListener("click",()=>{pcEl.classList.add("gone");
 setTimeout(()=>pcEl.classList.remove("gone"),2600)});
-if(dots[1])dots[1].addEventListener("click",()=>pcEl.classList.toggle("min"));
-if(dots[2])dots[2].addEventListener("click",()=>pcEl.classList.toggle("max"));}
+if(dots[1]){dots[1].setAttribute("aria-expanded","true");
+dots[1].addEventListener("click",()=>{const min=pcEl.classList.toggle("min");
+dots[1].setAttribute("aria-expanded",String(!min))})}
+if(dots[2]){dots[2].setAttribute("aria-pressed","false");
+dots[2].addEventListener("click",()=>{const max=pcEl.classList.toggle("max");
+dots[2].setAttribute("aria-pressed",String(max))})}}
 
 /* constellation canvas in hero — git-graph particles, mouse attracts */
 if(hero&&!reduced){const cv=document.createElement("canvas");cv.id="constellation";hero.prepend(cv);
@@ -382,7 +390,8 @@ vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}))};
 resize();addEventListener("resize",resize);
 hero.addEventListener("mousemove",e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
 hero.addEventListener("mouseleave",()=>{mx=my=-999});
-(function draw(){if(!document.hidden){ctx.clearRect(0,0,W,H);
+let rafId=null;
+function draw(){ctx.clearRect(0,0,W,H);
 pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;
 const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);
 if(d<150&&d>1){p.x+=dx/d*.7;p.y+=dy/d*.7}
@@ -391,8 +400,12 @@ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
 const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
 if(d<125){ctx.strokeStyle=`rgba(88,180,120,${(1-d/125)*.4})`;ctx.beginPath();
 ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
-pts.forEach(p=>{ctx.fillStyle="#d8b25c";ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill()})}
-requestAnimationFrame(draw)})();}
+pts.forEach(p=>{ctx.fillStyle="#d8b25c";ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill()});
+rafId=requestAnimationFrame(draw)}
+const startLoop=()=>{if(rafId===null&&!document.hidden)rafId=requestAnimationFrame(draw)};
+const stopLoop=()=>{if(rafId!==null){cancelAnimationFrame(rafId);rafId=null}};
+document.addEventListener("visibilitychange",()=>document.hidden?stopLoop():startLoop());
+startLoop();}
 
 /* heading letter stagger */
 if(!reduced)$$("h2").forEach(h=>{if(h.children.length)return;
