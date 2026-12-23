@@ -333,3 +333,94 @@ secs.forEach(s=>mio.observe(s));}
 if(!reduced)addEventListener("scroll",()=>{const y=scrollY;
 const h=$(".hero h1");if(h&&y<700)h.style.transform=`translateY(${y*.14}px)`;
 const pc2=$(".pc");if(pc2&&y<900)pc2.style.translate=`0 ${y*-.05}px`},{passive:true});
+
+/* ===== Animation pack v5: desktop OS ===== */
+/* scroll progress */
+const prog=document.createElement("div");prog.id="progress";document.body.appendChild(prog);
+addEventListener("scroll",()=>{const h=document.documentElement;
+prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+
+/* taskbar dock with app icons, sound toggle, live clock */
+const tbBase=location.pathname.includes("/products/")&&location.pathname.includes("/downloads/")?"../../../":
+location.pathname.includes("/products/")||location.pathname.includes("/about/")?"../../":
+location.pathname.includes("/privacy/")?"../":"./";
+const tb=document.createElement("nav");tb.id="taskbar";tb.setAttribute("aria-label","Dock");
+tb.innerHTML=APPS4.map(a=>`<a href="${tbBase}products/${a.slug}/index.html" title="${a.name}"><img src="${a.icon}" alt="">${a.name}</a>`).join("")+
+`<a href="${tbBase}about/index.html"><span class="tb-ico">⌂</span>About</a>
+<a href="https://github.com/Dr-SuBZeRo" target="_blank" rel="noopener"><span class="tb-ico">⎇</span>GitHub</a>
+<button id="snd" title="Toggle UI sounds"><span class="tb-ico">♪</span>sound</button>
+<span class="tb-clock" id="tbclock"></span>`;
+document.body.appendChild(tb);
+const tickClock=()=>{const el=document.getElementById("tbclock");
+if(el)el.innerHTML=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+"<br>IST"};
+tickClock();setInterval(tickClock,20000);
+
+/* synthesized UI sounds (off until toggled) */
+let audioCtx=null,soundOn=false;
+const blip=f=>{if(!soundOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.06,audioCtx.currentTime);
+g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.16);
+o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.17)};
+document.getElementById("snd").addEventListener("click",function(){
+soundOn=!soundOn;if(soundOn&&!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+this.querySelector(".tb-ico").textContent=soundOn?"♫":"♪";blip(880);setTimeout(()=>blip(1320),90)});
+document.addEventListener("click",e=>{if(e.target.closest(".btn,#taskbar a"))blip(660)});
+
+/* window controls: close / minimize / maximize actually work */
+const pcEl=$(".pc");
+if(pcEl){const dots=pcEl.querySelectorAll(".winbtns i");
+if(dots[0])dots[0].addEventListener("click",()=>{pcEl.classList.add("gone");
+setTimeout(()=>pcEl.classList.remove("gone"),2600)});
+if(dots[1])dots[1].addEventListener("click",()=>pcEl.classList.toggle("min"));
+if(dots[2])dots[2].addEventListener("click",()=>pcEl.classList.toggle("max"));}
+
+/* constellation canvas in hero — git-graph particles, mouse attracts */
+if(hero&&!reduced){const cv=document.createElement("canvas");cv.id="constellation";hero.prepend(cv);
+const ctx=cv.getContext("2d");let W,H,pts=[],mx=-999,my=-999;
+const resize=()=>{W=cv.width=hero.offsetWidth;H=cv.height=hero.offsetHeight;
+pts=Array.from({length:Math.min(70,W/16)},()=>({x:Math.random()*W,y:Math.random()*H,
+vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}))};
+resize();addEventListener("resize",resize);
+hero.addEventListener("mousemove",e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+hero.addEventListener("mouseleave",()=>{mx=my=-999});
+(function draw(){if(!document.hidden){ctx.clearRect(0,0,W,H);
+pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;
+const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);
+if(d<150&&d>1){p.x+=dx/d*.7;p.y+=dy/d*.7}
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<125){ctx.strokeStyle=`rgba(88,180,120,${(1-d/125)*.4})`;ctx.beginPath();
+ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+pts.forEach(p=>{ctx.fillStyle="#d8b25c";ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill()})}
+requestAnimationFrame(draw)})();}
+
+/* heading letter stagger */
+$$("h2").forEach(h=>{if(h.children.length)return;
+h.innerHTML=[...h.textContent].map((c,i)=>c===" "?" ":`<span class="ltr" style="animation-delay:${i*26}ms">${c}</span>`).join("")});
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ltr-in");hio.unobserve(e.target)}}),{threshold:.4});
+$$("h2").forEach(h=>hio.observe(h));
+
+/* gradient blobs in sections */
+if(!reduced)$$("section").forEach((s,i)=>{const b=document.createElement("div");b.className="blob";
+const size=240+((i*67)%180);b.style.cssText=`width:${size}px;height:${size}px;${i%2?"right:-90px":"left:-90px"};top:${(i*23)%55}%;
+background:${i%2?"#2e8b57":"#d8b25c"};animation-delay:${-i*2.4}s`;s.prepend(b)});
+
+/* gravity: press f, floating badges fall and bounce */
+addEventListener("keydown",e=>{if(e.key.toLowerCase()!=="f"||/input|textarea/i.test(document.activeElement.tagName))return;
+$$(".badge-float").forEach(b=>{const r=b.getBoundingClientRect();
+b.classList.add("falling");b.style.animation="none";b.style.position="fixed";
+b.style.left=r.left+"px";b.style.top=r.top+"px";let y=r.top,v=0;
+const floor=innerHeight-r.height-110;
+(function fall(){v+=.9;y+=v;if(y>=floor){y=floor;v*=-.55;if(Math.abs(v)<1.4){b.style.top=y+"px";return}}
+b.style.top=y+"px";requestAnimationFrame(fall)})()})});
+
+/* live GitHub stars into hero stats */
+const statEls=$$(".stats b");
+if(statEls.length>=4){Promise.all(APPS4.map(a=>
+fetch("https://api.github.com/repos/Dr-SuBZeRo/"+a.name).then(r=>r.ok?r.json():null).catch(()=>null)))
+.then(rs=>{const stars=rs.reduce((n,r)=>n+(r?r.stargazers_count||0:0),0);
+if(stars>0){const el=statEls[3];el.dataset.count=stars;
+el.parentElement.querySelector("span").textContent="★ on GitHub (live)";
+let n=0;const iv=setInterval(()=>{n+=Math.max(1,Math.ceil(stars/24));
+if(n>=stars){n=stars;clearInterval(iv)}el.textContent=n},45)}}).catch(()=>{})}
