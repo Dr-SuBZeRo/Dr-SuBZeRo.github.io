@@ -35,9 +35,9 @@ The website now includes a dedicated [Products page](https://dr-subzero.github.i
 | **StockQ** | Android | Development; no published release | [Overview](https://dr-subzero.github.io/products/stockq/) · [Downloads](https://dr-subzero.github.io/products/stockq/downloads/) |
 | **ClinicQ** | Android | Early development; no published release | [Overview](https://dr-subzero.github.io/products/clinicq/) · [Downloads](https://dr-subzero.github.io/products/clinicq/downloads/) |
 | **Environment Deep Cleaner** | Windows | Scripts committed; no published release | [Overview](https://dr-subzero.github.io/products/environment-deep-cleaner/) · [Downloads](https://dr-subzero.github.io/products/environment-deep-cleaner/downloads/) |
-| **CertQ** | Android | Active development; pre-release, no published release | [Overview](https://dr-subzero.github.io/certq/) · [Downloads](https://dr-subzero.github.io/certq/downloads/) · [Privacy](https://dr-subzero.github.io/certq/privacy/) |
+| **CertQ** | Android | Active development; `v0.1.0-dev` debug pre-release available for evaluation; no production release | [Overview](https://dr-subzero.github.io/certq/) · [Downloads](https://dr-subzero.github.io/certq/downloads/) · [Privacy](https://dr-subzero.github.io/certq/privacy/) |
 
-The homepage continues to feature the three released Android products. CertQ is presented as an active pre-release project; StockQ and ClinicQ remain development projects in the full catalogue with their status clearly identified. Environment Deep Cleaner is listed as a Windows desktop utility project.
+The homepage continues to feature the three released Android products. CertQ is presented as an active pre-release project with the `v0.1.0-dev` debug APK available for evaluation; StockQ and ClinicQ remain development projects in the full catalogue with their status clearly identified. Environment Deep Cleaner is listed as a Windows desktop utility project.
 
 Each product has a dedicated information page and a version/download page. Download pages query the public GitHub Releases API at runtime, list published releases and their attached assets, and link directly to the original release files. APK and AAB files are identified as separate Android distribution formats. Projects without published GitHub Releases are not shown as if downloadable release builds exist.
 
