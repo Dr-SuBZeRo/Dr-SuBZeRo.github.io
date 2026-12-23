@@ -302,3 +302,22 @@ animation:trailfade .9s ease-out forwards}
 .badge-float{cursor:grab}.badge-float:active{cursor:grabbing}
 .tabs span{cursor:pointer;transition:.25s}.tabs span:hover{color:#eef3ec}
 .code{transition:opacity .3s}
+
+/* live release rendering (assets/products.js) */
+.release-list{display:grid;gap:16px}
+.release-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.3s}
+.release-card:hover{border-color:var(--acc2);transform:translateY(-3px)}
+.release-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:start}
+.release-head h2{font-size:26px;margin:0}
+.release-date{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--acc2);margin-top:5px}
+.release-card .button{display:inline-flex;border:1px solid var(--line);background:var(--bg2);color:var(--ink);
+padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}
+.release-card .button:hover{border-color:var(--acc)}
+.asset-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.asset{display:inline-flex;gap:8px;align-items:center;background:var(--acc);color:#171407;font-weight:700;
+padding:11px 18px;border-radius:999px;text-decoration:none;font-size:14.5px;transition:.25s}
+.asset:hover{transform:translateY(-2px)}
+.asset small{font-weight:500;opacity:.75}
+.release-body{color:var(--mut)}
+.empty,.error{border:1px dashed var(--line);border-radius:var(--radius);padding:24px;color:var(--mut);background:var(--bg2)}
+.error{border-color:#e06c5c}
