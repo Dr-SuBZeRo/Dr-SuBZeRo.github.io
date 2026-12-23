@@ -335,10 +335,7 @@ const h=$(".hero h1");if(h&&y<700)h.style.transform=`translateY(${y*.14}px)`;
 const pc2=$(".pc");if(pc2&&y<900)pc2.style.translate=`0 ${y*-.05}px`},{passive:true});
 
 /* ===== Animation pack v5: desktop OS ===== */
-/* scroll progress */
-const prog=document.createElement("div");prog.id="progress";document.body.appendChild(prog);
-addEventListener("scroll",()=>{const h=document.documentElement;
-prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+/* scroll progress: reuses the existing #progress element and its handler above */
 
 /* taskbar dock with app icons, sound toggle, live clock */
 const tbBase=location.pathname.includes("/products/")&&location.pathname.includes("/downloads/")?"../../../":
@@ -352,8 +349,10 @@ tb.innerHTML=APPS4.map(a=>`<a href="${tbBase}products/${a.slug}/index.html" titl
 <span class="tb-clock" id="tbclock"></span>`;
 document.body.appendChild(tb);
 const tickClock=()=>{const el=document.getElementById("tbclock");
-if(el)el.innerHTML=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+"<br>IST"};
-tickClock();setInterval(tickClock,20000);
+if(el)el.innerHTML=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"})+"<br>IST"};
+tickClock();let clockTimer=setInterval(tickClock,20000);
+document.addEventListener("visibilitychange",()=>{clearInterval(clockTimer);
+if(!document.hidden){tickClock();clockTimer=setInterval(tickClock,20000)}});
 
 /* synthesized UI sounds (off until toggled) */
 let audioCtx=null,soundOn=false;
@@ -368,7 +367,7 @@ document.addEventListener("click",e=>{if(e.target.closest(".btn,#taskbar a"))bli
 
 /* window controls: close / minimize / maximize actually work */
 const pcEl=$(".pc");
-if(pcEl){const dots=pcEl.querySelectorAll(".winbtns i");
+if(pcEl){const dots=pcEl.querySelectorAll(".winbar i");
 if(dots[0])dots[0].addEventListener("click",()=>{pcEl.classList.add("gone");
 setTimeout(()=>pcEl.classList.remove("gone"),2600)});
 if(dots[1])dots[1].addEventListener("click",()=>pcEl.classList.toggle("min"));
@@ -396,7 +395,7 @@ pts.forEach(p=>{ctx.fillStyle="#d8b25c";ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);c
 requestAnimationFrame(draw)})();}
 
 /* heading letter stagger */
-$$("h2").forEach(h=>{if(h.children.length)return;
+if(!reduced)$$("h2").forEach(h=>{if(h.children.length)return;
 h.innerHTML=[...h.textContent].map((c,i)=>c===" "?" ":`<span class="ltr" style="animation-delay:${i*26}ms">${c}</span>`).join("")});
 const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ltr-in");hio.unobserve(e.target)}}),{threshold:.4});
 $$("h2").forEach(h=>hio.observe(h));
@@ -420,7 +419,9 @@ const statEls=$$(".stats b");
 if(statEls.length>=4){Promise.all(APPS4.map(a=>
 fetch("https://api.github.com/repos/Dr-SuBZeRo/"+a.name).then(r=>r.ok?r.json():null).catch(()=>null)))
 .then(rs=>{const stars=rs.reduce((n,r)=>n+(r?r.stargazers_count||0:0),0);
-if(stars>0){const el=statEls[3];el.dataset.count=stars;
-el.parentElement.querySelector("span").textContent="★ on GitHub (live)";
+if(stars>0){const wrap=statEls[0].closest(".stats");
+const div=document.createElement("div");div.className="stat";
+div.innerHTML="<b>0</b><span>★ on GitHub (live)</span>";wrap.appendChild(div);
+const el=div.querySelector("b");
 let n=0;const iv=setInterval(()=>{n+=Math.max(1,Math.ceil(stars/24));
 if(n>=stars){n=stars;clearInterval(iv)}el.textContent=n},45)}}).catch(()=>{})}
