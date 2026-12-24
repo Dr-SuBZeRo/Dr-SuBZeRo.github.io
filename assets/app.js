@@ -448,7 +448,8 @@ const sizeClass=()=>{const w=innerWidth,touch=matchMedia("(pointer:coarse)").mat
 const s=w<640?"phone":w<1100?"tablet":"desktop";
 document.body.classList.remove("size-phone","size-tablet","size-desktop");
 document.body.classList.add("size-"+s);if(touch)document.body.classList.add("touch");
-document.body.dataset.size=s};
+document.body.dataset.size=s;
+document.body.classList.toggle("lite",w<640||(navigator.hardwareConcurrency||8)<=4)};
 sizeClass();addEventListener("resize",sizeClass,{passive:true});
 /* terminal chrome speaks the visitor's OS */
 const titles={android:"adb shell — subzero@android: ~/apps",ios:"subzero@iphone: ~/apps — zsh",
@@ -465,6 +466,4 @@ ph.prepend(sb)}
 /* dock label per OS */
 const tb=document.getElementById("taskbar");
 if(tb)tb.setAttribute("aria-label",os==="windows"?"Taskbar":os==="mac"?"Dock":os==="android"?"Android dock":"App dock");
-/* lighter background animation on small / low-power screens */
-if(innerWidth<640||(navigator.hardwareConcurrency||8)<=4)document.body.classList.add("lite");
 })();
