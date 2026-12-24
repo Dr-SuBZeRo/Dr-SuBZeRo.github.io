@@ -4,7 +4,7 @@
 <stop offset="0.55" stop-color="#0e2a1c"/><stop offset="1" stop-color="#123524">
 <animate attributeName="stop-color" values="#123524;#07140e;#123524" dur="8s" repeatCount="indefinite"/></stop></linearGradient>
 <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#f6d365"/><stop offset="0.5" stop-color="#fff3c4"/><stop offset="1" stop-color="#d8a93c">
-<animate attributeName="x1" values="0;1;0" dur="5s" repeatCount="indefinite"/></linearGradient>
+<animate attributeName="x1" values="0;1;0" dur="5s" repeatCount="indefinite"/></stop></linearGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#ffd968" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd968" stop-opacity="0"/></radialGradient></defs>
 <rect width="1200" height="400" fill="url(#bg)"/>
 <circle cx="600" cy="170" r="260" fill="url(#glow)"><animate attributeName="r" values="230;280;230" dur="6s" repeatCount="indefinite"/></circle>

@@ -28,10 +28,10 @@ Official portfolio of **SuBZeRo**, an independent Android developer building sma
 <img src="assets/readme-divider.svg" width="100%">
 
 <p align="center">
-  <a href="https://dr-subzero.github.io/products/margiq/"><img src="https://img.shields.io/badge/MargiQ-v2.3.1-1e7a4c?style=for-the-badge" alt="MargiQ v2.3.1"></a>
-  <a href="https://dr-subzero.github.io/products/cashq/"><img src="https://img.shields.io/badge/CashQ-v1.2.0-d8a93c?style=for-the-badge" alt="CashQ v1.2.0"></a>
-  <a href="https://dr-subzero.github.io/products/walletq/"><img src="https://img.shields.io/badge/WalletQ-v1.1.0-2b6cb0?style=for-the-badge" alt="WalletQ v1.1.0"></a>
-  <a href="https://dr-subzero.github.io/products/certq/"><img src="https://img.shields.io/badge/CertQ-v0.1.0--dev-805ad5?style=for-the-badge" alt="CertQ v0.1.0-dev"></a>
+  <a href="https://dr-subzero.github.io/products/margiq/"><img src="assets/badge-margiq.svg" alt="MargiQ v2.3.1"></a>
+  <a href="https://dr-subzero.github.io/products/cashq/"><img src="assets/badge-cashq.svg" alt="CashQ v1.2.0"></a>
+  <a href="https://dr-subzero.github.io/products/walletq/"><img src="assets/badge-walletq.svg" alt="WalletQ v1.1.0"></a>
+  <a href="https://dr-subzero.github.io/products/certq/"><img src="assets/badge-certq.svg" alt="CertQ v0.1.0-dev"></a>
 </p>
 
 | Product | Platform | Status | Page |
