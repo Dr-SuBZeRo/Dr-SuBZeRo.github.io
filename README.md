@@ -1,14 +1,14 @@
 <div align="center">
 
-  <img src="assets/social-preview.svg" alt="SuBZeRo — Independent Android Developer" width="100%">
+  <img src="assets/social-preview.png" alt="SuBZeRo — Independent Android Developer" width="100%">
 
   # SuBZeRo
 
-  **Independent Android Developer**
+  **Independent Android Developer · India**
 
-  Thoughtful software. Private by design. Built with care.
+  Software with purpose. Built with care.
 
-  [![Website](https://img.shields.io/badge/Website-dr--subzero.github.io-48d7e8?style=for-the-badge&logo=githubpages&logoColor=white)](https://dr-subzero.github.io/)
+  [![Website](https://img.shields.io/badge/Website-dr--subzero.github.io-1e7a4c?style=for-the-badge&logo=githubpages&logoColor=white)](https://dr-subzero.github.io/)
   [![GitHub](https://img.shields.io/badge/GitHub-Dr--SuBZeRo-181717?style=for-the-badge&logo=github)](https://github.com/Dr-SuBZeRo)
 
 </div>
@@ -17,147 +17,64 @@
 
 ## About this website
 
-This repository contains the official portfolio website of **SuBZeRo**, an independent Android developer focused on building practical applications with thoughtful interfaces, dependable engineering and respect for user privacy.
-
-The site presents the developer profile, featured applications, a full product catalogue, product-specific information pages, GitHub release downloads, engineering principles and technology choices. **SuBZeRo is the developer identity**; each application keeps its own name and identity.
+Official portfolio of **SuBZeRo**, an independent Android developer building small, practical, privacy-first apps — offline-first, with no ads, no accounts and no tracking.
 
 **Live website:** https://dr-subzero.github.io/
 
 ## Product catalogue
 
-The website now includes a dedicated [Products page](https://dr-subzero.github.io/products/) covering all seven current software projects:
-
-| Product | Platform | Current status | Product page |
+| Product | Platform | Status | Page |
 |---|---|---|---|
-| **MargiQ** | Android | v2.3.1 released | [Overview](https://dr-subzero.github.io/products/margiq/) · [Downloads](https://dr-subzero.github.io/products/margiq/downloads/) |
-| **CashQ** | Android | v1.2.0 released | [Overview](https://dr-subzero.github.io/products/cashq/) · [Downloads](https://dr-subzero.github.io/products/cashq/downloads/) |
-| **WalletQ** | Android | v1.0.1 released | [Overview](https://dr-subzero.github.io/products/walletq/) · [Downloads](https://dr-subzero.github.io/products/walletq/downloads/) |
-| **StockQ** | Android | Development; no published release | [Overview](https://dr-subzero.github.io/products/stockq/) · [Downloads](https://dr-subzero.github.io/products/stockq/downloads/) |
-| **ClinicQ** | Android | Early development; no published release | [Overview](https://dr-subzero.github.io/products/clinicq/) · [Downloads](https://dr-subzero.github.io/products/clinicq/downloads/) |
-| **Environment Deep Cleaner** | Windows | Scripts committed; no published release | [Overview](https://dr-subzero.github.io/products/environment-deep-cleaner/) · [Downloads](https://dr-subzero.github.io/products/environment-deep-cleaner/downloads/) |
-| **CertQ** | Android | Active development; `v0.1.0-dev` debug pre-release available for evaluation; no production release | [Overview](https://dr-subzero.github.io/certq/) · [Downloads](https://dr-subzero.github.io/certq/downloads/) · [Privacy](https://dr-subzero.github.io/certq/privacy/) |
-
-The homepage continues to feature the three released Android products. CertQ is presented as an active pre-release project with the `v0.1.0-dev` debug APK available for evaluation; StockQ and ClinicQ remain development projects in the full catalogue with their status clearly identified. Environment Deep Cleaner is listed as a Windows desktop utility project.
-
-Each product has a dedicated information page and a version/download page. Download pages query the public GitHub Releases API at runtime, list published releases and their attached assets, and link directly to the original release files. APK and AAB files are identified as separate Android distribution formats. Projects without published GitHub Releases are not shown as if downloadable release builds exist.
+| **MargiQ** | Android | v2.3.1 released | [Overview](https://dr-subzero.github.io/products/margiq/) · [Downloads](https://dr-subzero.github.io/products/margiq/downloads/) · [Privacy](https://dr-subzero.github.io/privacy/margiq.html) |
+| **CashQ** | Android | v1.2.0 released | [Overview](https://dr-subzero.github.io/products/cashq/) · [Downloads](https://dr-subzero.github.io/products/cashq/downloads/) · [Privacy](https://dr-subzero.github.io/privacy/cashq.html) |
+| **WalletQ** | Android | v1.1.0 released | [Overview](https://dr-subzero.github.io/products/walletq/) · [Downloads](https://dr-subzero.github.io/products/walletq/downloads/) · [Privacy](https://dr-subzero.github.io/privacy/walletq.html) |
+| **CertQ** | Android | v0.1.0-dev pre-release | [Overview](https://dr-subzero.github.io/products/certq/) · [Downloads](https://dr-subzero.github.io/products/certq/downloads/) · [Privacy](https://dr-subzero.github.io/privacy/certq.html) |
+| **StockQ** | Android | In development, no release yet | [Overview](https://dr-subzero.github.io/products/stockq/) · [Downloads](https://dr-subzero.github.io/products/stockq/downloads/) · [Privacy](https://dr-subzero.github.io/privacy/stockq.html) |
+| **ClinicQ** | Android | Foundation stage, not clinically validated | [Overview](https://dr-subzero.github.io/products/clinicq/) · [Downloads](https://dr-subzero.github.io/products/clinicq/downloads/) · [Privacy](https://dr-subzero.github.io/privacy/clinicq.html) |
+| **Environment Deep Cleaner** | Windows | PowerShell toolkit, Apache-2.0 | [Overview](https://dr-subzero.github.io/products/environment-deep-cleaner/) · [Downloads](https://dr-subzero.github.io/products/environment-deep-cleaner/downloads/) · [Privacy](https://dr-subzero.github.io/privacy/environment-deep-cleaner.html) |
 
 ## Website features
 
-- **Developer portfolio** — introduction, profile and direct GitHub links.
-- **Product catalogue** — one listing for Android apps and desktop utilities, with explicit release/development status.
-- **Product pages** — individual pages with documented purpose, capabilities, repository, privacy and status links, including the CertQ pre-release page.
-- **Version downloads** — release history loaded from each repository's GitHub Releases API, with direct asset links.
-- **Animated hero visual** — profile image at the centre, with application icons following animated orbital paths.
-- **Engineering principles** — privacy, offline-minded design, accessibility and transparent development.
-- **Technology overview** — tools and engineering practices used across projects.
-- **Responsive navigation** — desktop navigation and a collapsible mobile menu.
-- **Motion accessibility** — respects the visitor's reduced-motion preference.
-- **Search and sharing metadata** — page descriptions, canonical URLs, social preview and structured developer information.
+- **Multi-page portfolio** — home, products catalogue, a page + downloads + privacy policy per app, About and 404.
+- **Working app models** — live MargiQ margin/GST/ITC calculator, CashQ denomination counter, WalletQ budget model and CertQ certificate preview.
+- **Developer-PC hero** — editor window with file tree, cycling code tabs and an interactive terminal, plus contribution graph, commit timeline and repo tree.
+- **Device-adaptive** — layout, terminal and bottom/side bars adapt to Android, iOS, Windows, Mac, Linux, phone, tablet and desktop.
+- **Light & dark themes** — fully designed warm-paper light theme and dark theme, with an animated auto/light/dark toggle that follows the system in auto mode.
+- **Continuous animation** — code rain, constellation, floating badges, dock, command palette (Ctrl/Cmd+K) and more, lightened to run smoothly without stopping; content never depends on animation to be visible, and reduced-motion is respected.
+- **Live release data** — version badges and download pages read the GitHub Releases API, cached in the browser for 30 minutes with static fallbacks, so pages stay correct even if the API is unavailable.
+- **SEO & sharing** — canonical URLs, Open Graph/Twitter cards with a 1200×630 PNG preview, JSON-LD, sitemap and robots.txt on every page.
+- **Privacy & security** — no cookies, no analytics; Content-Security-Policy and referrer policy on every page; third-party requests (Google Fonts, GitHub icons/API) disclosed in the privacy notice.
 
 ## Design direction
 
-The website uses a dark navy visual foundation with cyan and blue accents, clear typography, restrained glow effects and responsive layouts. The goal is a professional developer portfolio that works well on both mobile and desktop screens.
-
-The profile image and application artwork are loaded from GitHub-hosted assets. Typography is served through Google Fonts.
+Independent-developer theme: a PC/editor window, GitHub tree, terminal and free open source. Dark green-and-gold palette with a designed warm-paper light theme. Hand-built feel, animation-rich, optimised dynamically for phone, tablet, Windows and Mac.
 
 ## Technology
 
-This is a lightweight static website built with:
-
-- HTML5 for semantic page structure.
-- CSS for layout, responsive behaviour, visual effects and animations.
-- Vanilla JavaScript for mobile navigation, scroll-based reveal effects and dynamic GitHub release listings.
-- GitHub Pages for hosting and deployment.
-
-There is no frontend framework, application backend, database or build system required for the website.
+Lightweight static site — HTML5, CSS and vanilla JavaScript, hosted on GitHub Pages. No framework, backend, database or build step required to serve it.
 
 ## Repository structure
 
 ```text
 .
-├── index.html                 # Main developer portfolio
-├── privacy.html               # Website privacy notice
-├── certq/
-│   ├── index.html              # CertQ pre-release product information
-│   ├── downloads/index.html    # Live GitHub Releases listing
-│   └── privacy/index.html      # CertQ pre-release privacy notice
-├── products/
-│   ├── index.html              # Full product catalogue
-│   └── <product>/              # Product details and downloads pages
+├── index.html                  # Home
+├── about/                      # About SuBZeRo
+├── products/                   # Catalogue + per-app overview/downloads
+├── privacy.html                # Website privacy notice
+├── privacy/                    # Per-app privacy policies
+├── certq/                      # Redirects to /products/certq/
 ├── assets/
-│   ├── favicon.svg             # Browser and bookmark icon
-│   ├── social-preview.svg      # Link-sharing preview artwork
-│   ├── products.css           # Product catalogue and page styles
-│   └── products.js            # GitHub Releases API integration
-├── LICENSE                    # Website source licence
-└── README.md                  # Project documentation
+│   ├── style.css               # Site styles, both themes, device variants
+│   ├── app.js                  # Animation, terminal, theme, device detection
+│   ├── release-versions.js     # Live version badges (30-min cache)
+│   ├── products.js             # Download-page release listings
+│   ├── profile.svg             # Developer profile artwork
+│   └── social-preview.png      # 1200×630 link-preview image
+├── favicon.svg
+├── sitemap.xml
+└── robots.txt
 ```
-
-## Run locally
-
-No package installation or compilation is required.
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Dr-SuBZeRo/Dr-SuBZeRo.github.io.git
-   cd Dr-SuBZeRo.github.io
-   ```
-
-2. Start a local static server (Python 3):
-
-   ```bash
-   python -m http.server 8000
-   ```
-
-3. Open **http://localhost:8000** in your browser.
-
-You can also open `index.html` directly, but a local server is preferable when checking page behaviour.
-
-## Deployment
-
-The site is published using GitHub Pages.
-
-For branch-based deployment:
-
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select the `main` branch and the `/(root)` folder.
-4. Save the settings and wait for the deployment to finish.
-5. Open the published site and check the result on mobile and desktop.
-
-**Live URL:** https://dr-subzero.github.io/
-
-See the [GitHub Pages documentation](https://docs.github.com/en/pages) for hosting and deployment details.
-
-## Privacy
-
-The website is a static portfolio and does not provide user accounts, a database or a server-side application. This repository does not intentionally add advertising, analytics SDKs or tracking scripts.
-
-Some presentation assets and fonts are requested from third-party hosts, including GitHub and Google Fonts. Those services may receive normal connection information when a visitor's browser loads those resources. GitHub Pages hosting may also process technical request information under GitHub's policies.
-
-Read the [website privacy notice](privacy.html).
-
-> The website privacy notice applies to this portfolio only. Each Android application should publish its own accurate privacy policy based on the data it actually handles before distribution.
-
-## Feedback
-
-Found an issue or have an improvement to suggest?
-
-- [Report a website issue](https://github.com/Dr-SuBZeRo/Dr-SuBZeRo.github.io/issues)
-- [Browse the source code](https://github.com/Dr-SuBZeRo/Dr-SuBZeRo.github.io)
-- [Visit the developer profile](https://github.com/Dr-SuBZeRo)
 
 ## Licence
 
-The website source is distributed under the [MIT License](LICENSE), unless otherwise noted. Third-party application icons, profile imagery, fonts and other referenced assets remain subject to their respective owners' terms and licences.
-
----
-
-<div align="center">
-
-  **SuBZeRo** · Independent Android Developer
-
-  [Website](https://dr-subzero.github.io/) · [GitHub](https://github.com/Dr-SuBZeRo)
-
-</div>
+Website content © SuBZeRo. Individual apps are open source under their own repository licences.
