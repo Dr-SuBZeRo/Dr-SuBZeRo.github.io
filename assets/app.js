@@ -406,7 +406,7 @@ resize();addEventListener("resize",resize);
 hero.addEventListener("mousemove",e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
 hero.addEventListener("mouseleave",()=>{mx=my=-999});
 let rafId=null;
-function draw(){ctx.clearRect(0,0,W,H);
+function draw(){if(document.body.classList.contains("idle")){rafId=requestAnimationFrame(draw);return}ctx.clearRect(0,0,W,H);
 pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;
 const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);
 if(d<150&&d>1){p.x+=dx/d*.7;p.y+=dy/d*.7}
