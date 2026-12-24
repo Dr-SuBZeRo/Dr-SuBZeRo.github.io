@@ -626,6 +626,10 @@ body.dev-linux #minimap{animation-name:railinL}
 @keyframes railinL{from{transform:translate(-40px,-50%);opacity:0}to{transform:translateY(-50%);opacity:1}}
 @media(prefers-reduced-motion:reduce){body.dev-linux #minimap{animation:none}}
 
-/* idle: freeze decorative motion, keep layout stable */
-body.idle *,body.idle *::before,body.idle *::after{animation-play-state:paused!important}
-.pc{transition:opacity .45s}
+/* smooth continuous loop: compositor-friendly, no layout thrash */
+.pc{transition:opacity .45s;transform:translateZ(0);backface-visibility:hidden}
+.panel,.demo,.app,.feat{will-change:auto}
+.blob{filter:blur(46px)}
+#coderain,#constellation{transform:translateZ(0)}
+header,#taskbar,#minimap{transform:translateZ(0)}
+body.dev-windows #taskbar,body.size-phone #taskbar{transform:none}
