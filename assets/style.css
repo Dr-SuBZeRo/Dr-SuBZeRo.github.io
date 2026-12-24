@@ -425,4 +425,4 @@ body.dev-windows{padding-bottom:76px}
 body.size-phone .statusbar{flex-wrap:nowrap;gap:12px;font-size:11px;padding:7px 12px;overflow:hidden;white-space:nowrap}
 body.size-phone .statusbar span{white-space:nowrap}
 body.size-phone .statusbar span:nth-child(3),body.size-phone .statusbar span:nth-child(5){display:none}
-body.size-phone .statusbar .clock{margin-left:auto}
+body.size-phone .statusbar #clock{margin-left:auto}
