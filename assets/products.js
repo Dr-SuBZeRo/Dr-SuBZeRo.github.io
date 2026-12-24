@@ -12,4 +12,4 @@ try{var v=JSON.parse(localStorage.getItem("rels:"+repo));if(v&&Date.now()-v.t<30
 fetch("https://api.github.com/repos/"+repo.split("/").map(encodeURIComponent).join("/")+"/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"}})
 .then(function(r){if(!r.ok)throw Error("GitHub returned "+r.status);return r.json()})
 .then(function(list){if(!Array.isArray(list))throw Error("Unexpected response");try{localStorage.setItem("rels:"+repo,JSON.stringify({t:Date.now(),d:list}))}catch(e){}show(list)})
-.catch(function(err){root.innerHTML='<div class="empty">GitHub release data is temporarily unavailable ('+esc(err.message)+'). Open the <a href="'+official+'" target="_blank" rel="noopener">official Releases page ↗</a>.</div>'});})();
+.catch(function(err){if(root.querySelector('[data-static-fallback]'))return;root.innerHTML='<div class="empty">GitHub release data is temporarily unavailable ('+esc(err.message)+'). Open the <a href="'+official+'" target="_blank" rel="noopener">official Releases page ↗</a>.</div>'});})();
