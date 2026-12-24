@@ -25,9 +25,10 @@ class LinkParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
-        for key in ("id", "name"):
-            if values.get(key):
-                IDS[self.file.resolve()].add(values[key])
+        if values.get("id"):
+            IDS[self.file.resolve()].add(values["id"])
+        if tag == "a" and values.get("name"):
+            IDS[self.file.resolve()].add(values["name"])
         for attr in ("href", "src", "poster"):
             value = values.get(attr)
             if value:
@@ -78,6 +79,8 @@ def check_link(source: Path, raw: str) -> None:
         return
     path = unquote(parsed.path)
     if not path:
+        if parsed.fragment:
+            PENDING_FRAGMENTS.append((source, source.resolve(), unquote(parsed.fragment), raw))
         return
     target = (ROOT / path.lstrip("/")) if path.startswith("/") else (source.parent / path)
     try:
