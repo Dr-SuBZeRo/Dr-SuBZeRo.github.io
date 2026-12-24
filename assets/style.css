@@ -618,3 +618,10 @@ html[data-theme-pref="auto"] #theme .th-rays{opacity:.45}
  #taskbar,#minimap,#theme .th-rays{animation:none}
  #taskbar a,#taskbar button,#taskbar img,#theme,#theme .th-orb{transition:none}
 }
+
+/* PR19 review fixes: real current-page indicator + Linux rail entry */
+#taskbar a.on::after{transform:translateX(-50%) scale(1)}
+#taskbar a.on{background:color-mix(in srgb,var(--acc2) 18%,transparent)}
+body.dev-linux #minimap{animation-name:railinL}
+@keyframes railinL{from{transform:translate(-40px,-50%);opacity:0}to{transform:translateY(-50%);opacity:1}}
+@media(prefers-reduced-motion:reduce){body.dev-linux #minimap{animation:none}}

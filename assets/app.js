@@ -7,7 +7,7 @@ let themePref=localStorage.themePref||localStorage.theme||"auto";
 const themeBtn=$("#theme");
 function applyTheme(){const resolved=themePref==="auto"?(mqTheme.matches?"light":"dark"):themePref;
 root.dataset.theme=resolved;root.dataset.themePref=themePref;
-if(themeBtn){themeBtn.innerHTML='<span class="th-orb"></span><span class="th-rays"></span><span class="th-label">'+themePref+'</span>';
+if(themeBtn){themeBtn.innerHTML='<span class="th-orb" aria-hidden="true"></span><span class="th-rays" aria-hidden="true"></span><span class="th-label" aria-hidden="true">'+themePref+'</span>';
 themeBtn.setAttribute("aria-label","Colour theme: "+themePref+". Activate to change.");
 themeBtn.title="Theme: "+themePref+" (tap: auto / light / dark)"}}
 applyTheme();
@@ -361,6 +361,7 @@ tb.innerHTML=APPS4.map(a=>`<a href="${tbBase}products/${a.slug}/index.html" titl
 <button id="snd" title="Toggle UI sounds"><span class="tb-ico">♪</span>sound</button>
 <span class="tb-clock" id="tbclock"></span>`;
 document.body.appendChild(tb);
+tb.querySelectorAll("a[href^='/']").forEach(a=>{if(location.pathname===new URL(a.href).pathname){a.classList.add("on");a.setAttribute("aria-current","page")}});
 const tickClock=()=>{const el=document.getElementById("tbclock");
 if(el)el.innerHTML=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"})+"<br>IST"};
 tickClock();let clockTimer=setInterval(tickClock,20000);
