@@ -625,3 +625,7 @@ html[data-theme-pref="auto"] #theme .th-rays{opacity:.45}
 body.dev-linux #minimap{animation-name:railinL}
 @keyframes railinL{from{transform:translate(-40px,-50%);opacity:0}to{transform:translateY(-50%);opacity:1}}
 @media(prefers-reduced-motion:reduce){body.dev-linux #minimap{animation:none}}
+
+/* idle: freeze decorative motion, keep layout stable */
+body.idle *,body.idle *::before,body.idle *::after{animation-play-state:paused!important}
+.pc{transition:opacity .45s}
