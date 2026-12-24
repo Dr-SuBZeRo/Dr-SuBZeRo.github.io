@@ -370,3 +370,53 @@ section{position:relative}
 
 .app{transition:transform .18s ease,border-color .25s,box-shadow .25s;will-change:transform}
 .app:hover{box-shadow:0 28px 56px rgba(0,0,0,.35),0 0 0 1px var(--acc)}
+
+/* ===== Device-adaptive layout & animation ===== */
+/* dynamic size classes (JS, resize-aware) + breakpoints */
+.size-phone .wrap{padding-left:18px;padding-right:18px}
+.size-phone h1{font-size:clamp(2.1rem,11vw,3rem)}
+.size-phone .grid,.size-phone .featgrid,.size-phone .steps,.size-phone .demo-grid{grid-template-columns:1fr}
+.size-phone .stats{grid-template-columns:1fr 1fr}
+.size-phone .pc{border-radius:26px}
+.size-phone .pcbody{grid-template-columns:1fr}
+.size-phone .tree{display:none}
+.size-phone .code{font-size:12px;overflow-x:auto}
+.size-phone #taskbar{left:10px;right:10px;transform:none;bottom:10px;border-radius:26px;justify-content:space-between;padding:8px 10px}
+.size-phone #taskbar a span,.size-phone #taskbar button span{font-size:9px}
+.size-phone .badge-float,.size-phone #minimap,.size-phone .kbdhint{display:none}
+.size-phone .profile-pic{width:min(210px,58vw)}
+.size-phone body{padding-bottom:84px}
+body.size-phone{padding-bottom:84px}
+.size-tablet .grid{grid-template-columns:1fr 1fr}
+.size-tablet .featgrid{grid-template-columns:1fr 1fr}
+.size-tablet #taskbar{bottom:16px;border-radius:24px}
+.size-desktop .grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+/* touch: bigger targets, no hover-only affordances */
+.touch .btn,.touch #taskbar a,.touch #taskbar button{min-height:44px}
+.touch .app:active{transform:scale(.985)}
+/* Android: Material You dock + ripple-ish press + status bar */
+.dev-android #taskbar{border-radius:28px;background:rgba(20,26,22,.92)}
+.dev-android .btn{border-radius:999px}
+.dev-android .btn:active{transform:scale(.96)}
+.dev-android .pc{border-radius:28px}
+.phone-status{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 2px;font-size:11px;color:#cfe0d3;font-family:"JetBrains Mono",monospace}
+.ps-pill{width:64px;height:16px;background:#000;border-radius:99px;display:inline-block}
+.ps-icons{letter-spacing:1px}
+/* iOS: frosted dock, pill */
+.dev-ios #taskbar{border-radius:30px;background:rgba(28,28,30,.72);backdrop-filter:blur(22px) saturate(1.6)}
+.dev-ios .btn{border-radius:14px}
+/* Windows: taskbar bar, square window chrome, Segoe hint */
+.dev-windows #taskbar{left:0;right:0;transform:none;bottom:0;border-radius:0;justify-content:center;background:rgba(16,20,18,.94)}
+.dev-windows .pc,.dev-windows .panel{border-radius:8px}
+.dev-windows .winbar i{border-radius:2px}
+body.dev-windows{padding-bottom:76px}
+/* Mac: floating dock with magnification, traffic lights */
+.dev-mac #taskbar{border-radius:24px;background:rgba(30,34,32,.66);backdrop-filter:blur(20px) saturate(1.5)}
+.dev-mac #taskbar a,.dev-mac #taskbar button{transition:transform .18s ease}
+.dev-mac #taskbar a:hover,.dev-mac #taskbar button:hover{transform:translateY(-8px) scale(1.28)}
+.dev-mac .pc{border-radius:14px}
+/* lite mode: keep animation, cut the expensive layers */
+.lite #coderain,.lite #constellation{opacity:.35}
+.lite .blob{display:none}
+@media(max-width:1100px) and (min-width:641px){.hero .wrap{max-width:920px}}
+@media(max-width:640px){.navlinks a{padding:6px 4px}.logo{font-size:1.05rem}.hero{padding-top:34px}}
