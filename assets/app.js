@@ -333,10 +333,10 @@ const mio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)
 mm.querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",secs[i]===en.target))}),{threshold:.35});
 secs.forEach(s=>mio.observe(s));}
 if(!reduced)addEventListener("scroll",()=>{const y=scrollY;
-const h=$(".hero h1");if(h)h.style.transform=(y<700&&innerWidth>760&&matchMedia("(hover:hover)").matches)?`translateY(${Math.min(y*.14,42)}px)`:"";
+/* hero heading: no scroll parallax (overlapped lede on phone and desktop) */
 const pc2=$(".pc");if(pc2)pc2.style.translate=(y<900&&innerWidth>760&&matchMedia("(hover:hover)").matches)?`0 ${y*-.05}px`:""},{passive:true});
 addEventListener("resize",()=>{if(innerWidth<=760||!matchMedia("(hover:hover)").matches){
-const h=$(".hero h1");if(h)h.style.transform="";const pc2=$(".pc");if(pc2)pc2.style.translate=""}},{passive:true});
+const pc2=$(".pc");if(pc2)pc2.style.translate=""}},{passive:true});
 
 /* ===== Animation pack v5: desktop OS ===== */
 /* scroll progress: reuses the existing #progress element and its handler above */
