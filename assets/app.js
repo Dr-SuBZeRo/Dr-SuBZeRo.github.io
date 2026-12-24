@@ -333,7 +333,7 @@ const mio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)
 mm.querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",secs[i]===en.target))}),{threshold:.35});
 secs.forEach(s=>mio.observe(s));}
 if(!reduced)addEventListener("scroll",()=>{const y=scrollY;
-const h=$(".hero h1");if(h&&y<700)h.style.transform=`translateY(${y*.14}px)`;
+const h=$(".hero h1");if(h)h.style.transform=(y<700&&innerWidth>760&&matchMedia("(hover:hover)").matches)?`translateY(${Math.min(y*.14,42)}px)`:"";
 const pc2=$(".pc");if(pc2&&y<900)pc2.style.translate=`0 ${y*-.05}px`},{passive:true});
 
 /* ===== Animation pack v5: desktop OS ===== */
