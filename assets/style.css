@@ -345,8 +345,6 @@ body{padding-bottom:96px}
 h2 .ltr{display:inline-block}
 h2.ltr-in .ltr{animation:ltrin .55s cubic-bezier(.2,.9,.3,1.3) backwards}
 @keyframes ltrin{from{opacity:0;transform:translateY(22px) rotate(4deg)}to{opacity:1;transform:none}}
-.app::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;transform:skewX(-18deg);
-background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transition:left .7s}
 
 .app{position:relative;overflow:hidden}
 .falling{transition:none!important}
