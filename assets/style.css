@@ -420,3 +420,9 @@ body.dev-windows{padding-bottom:76px}
 .lite .blob{display:none}
 @media(max-width:1100px) and (min-width:641px){.hero .wrap{max-width:920px}}
 @media(max-width:640px){.navlinks a{padding:6px 4px}.logo{font-size:1.05rem}.hero{padding-top:34px}}
+
+/* phone: terminal status bar single line, time fully visible */
+body.size-phone .statusbar{flex-wrap:nowrap;gap:12px;font-size:11px;padding:7px 12px;overflow:hidden;white-space:nowrap}
+body.size-phone .statusbar span{white-space:nowrap}
+body.size-phone .statusbar span:nth-child(3),body.size-phone .statusbar span:nth-child(5){display:none}
+body.size-phone .statusbar #clock{margin-left:auto}
