@@ -151,7 +151,7 @@ if(e.key==="?"){hint.classList.add("show");setTimeout(()=>hint.classList.remove(
 /* logo scramble on hover */
 $$(".logo").forEach(logo=>{const orig=logo.innerHTML,chars="!<>-_\\/[]{}=+*^?#";let iv=null;
 const stop=()=>{if(iv){clearInterval(iv);iv=null}logo.innerHTML=orig};
-logo.addEventListener("mouseenter",()=>{if(iv||reduced)return;let frame=0;
+logo.addEventListener("mouseenter",()=>{if(iv)return;let frame=0;
 iv=setInterval(()=>{const ava=logo.querySelector(".logo-ava")?.outerHTML||"";
 logo.innerHTML=ava+"SuBZeRo".split("").map((c,i)=>
 i<frame/2?c:chars[Math.floor(Math.random()*chars.length)]).join("");
