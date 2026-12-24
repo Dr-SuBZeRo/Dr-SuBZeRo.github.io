@@ -631,5 +631,3 @@ body.dev-linux #minimap{animation-name:railinL}
 .panel,.demo,.app,.feat{will-change:auto}
 .blob{filter:blur(46px)}
 #coderain,#constellation{transform:translateZ(0)}
-header,#taskbar,#minimap{transform:translateZ(0)}
-body.dev-windows #taskbar,body.size-phone #taskbar{transform:none}
