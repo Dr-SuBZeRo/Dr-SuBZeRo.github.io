@@ -189,9 +189,9 @@ clear:""};
 inp.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const raw=inp.value.trim(),c=raw.toLowerCase();inp.value="";
 print("$ "+raw);
 if(c==="clear"){out.innerHTML="";return}
-if(["margiq","cashq","walletq","certq"].includes(c)){print("opening "+c+"…");setTimeout(()=>location.href="products/"+c+"/index.html",650);return}
+if(["margiq","cashq","walletq","certq"].includes(c)){print("opening "+c+"…");setTimeout(()=>location.href="/products/"+c+"/index.html",650);return}
 if(c==="github"){print("opening github.com/Dr-SuBZeRo…");setTimeout(()=>open("https://github.com/Dr-SuBZeRo","_blank"),500);return}
-if(c==="about"){setTimeout(()=>location.href="about/index.html",500);print("opening about…");return}
+if(c==="about"){setTimeout(()=>location.href="/about/index.html",500);print("opening about…");return}
 if(c==="theme"){$("#theme")?.click();print("theme toggled");return}
 print(cmds[c]||("command not found: "+c+" — try 'help'"));});
 term.addEventListener("click",()=>inp.focus());}
@@ -275,7 +275,7 @@ ph.querySelector("img").src=a.icon;ph.querySelector("h3").textContent=a.name;
 ph.querySelector(".ptag").textContent=a.tag;
 ph.querySelectorAll(".dots i").forEach((d,j)=>d.classList.toggle("on",j===pi))};
 pshow(0);if(!reduced)setInterval(()=>{if(!document.hidden)pshow(pi+1)},3400);
-ph.addEventListener("click",()=>location.href="products/"+APPS4[pi].slug+"/index.html");}
+ph.addEventListener("click",()=>location.href="/products/"+APPS4[pi].slug+"/index.html");}
 
 /* command palette Ctrl/Cmd+K */
 const PAGES=[["Home","index.html","~"],["All apps","products/index.html","~/products"],
@@ -287,8 +287,7 @@ const pal=document.createElement("div");pal.id="palette";
 pal.innerHTML=`<div class="box"><input placeholder="> jump to…  (try 'margiq')" aria-label="Command palette"><div class="list"></div></div>`;
 document.body.appendChild(pal);
 const pin=pal.querySelector("input"),plist=pal.querySelector(".list");let sel=0,shown=PAGES;
-const base=location.pathname.includes("/products/")||location.pathname.includes("/about/")?"../../":
-location.pathname.includes("/privacy/")?"../":"./";
+const base="/";
 const render=()=>{plist.innerHTML=shown.map((p,i)=>`<div class="item ${i===sel?"sel":""}" data-i="${i}"><span>${p[0]}</span><small>${p[2]}</small></div>`).join("");
 plist.querySelectorAll(".item").forEach(el=>el.onclick=()=>go(+el.dataset.i))};
 const go=i=>{const url=shown[i][1];location.href=url.startsWith("http")?url:base+url};
@@ -338,9 +337,7 @@ const pc2=$(".pc");if(pc2&&y<900)pc2.style.translate=`0 ${y*-.05}px`},{passive:t
 /* scroll progress: reuses the existing #progress element and its handler above */
 
 /* taskbar dock with app icons, sound toggle, live clock */
-const tbBase=location.pathname.includes("/products/")&&location.pathname.includes("/downloads/")?"../../../":
-location.pathname.includes("/products/")||location.pathname.includes("/about/")?"../../":
-location.pathname.includes("/privacy/")?"../":"./";
+const tbBase="/";
 const tb=document.createElement("nav");tb.id="taskbar";tb.setAttribute("aria-label","Dock");
 tb.innerHTML=APPS4.map(a=>`<a href="${tbBase}products/${a.slug}/index.html" title="${a.name}"><img src="${a.icon}" alt="">${a.name}</a>`).join("")+
 `<a href="${tbBase}about/index.html"><span class="tb-ico">⌂</span>About</a>
