@@ -535,7 +535,7 @@ nav .links a:focus-visible,.burger:focus-visible,.iconbtn:focus-visible{outline:
 [data-theme="light"] #glow{background:radial-gradient(circle,rgba(216,178,92,.28),transparent 65%)}
 [data-theme="light"] .kbdhint{box-shadow:0 12px 30px rgba(96,78,32,.18)}
 [data-theme="light"] #minimap i{background:#d9cfb2}
-[data-theme="light"] .badge,[data-theme="light"] .floatpill{background:#fffdf7;color:#43544a;border-color:#ddd3ba;box-shadow:0 14px 32px rgba(96,78,32,.18)}
+[data-theme="light"] .badge-float{background:#fffdf7;color:#43544a;border-color:#ddd3ba;box-shadow:0 14px 32px rgba(96,78,32,.18)}
 [data-theme="light"] .hero::before{color:rgba(23,114,69,.28)}
 [data-theme="light"] #constellation{opacity:.55}
 [data-theme="light"] .btn.solid{color:#fff8e6}
