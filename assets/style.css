@@ -519,3 +519,28 @@ nav .links a:focus-visible,.burger:focus-visible,.iconbtn:focus-visible{outline:
  nav .links a,.logo,.logo-ava,.iconbtn,.burger{transition:none}
  nav .links a:hover,.logo:hover,.iconbtn:hover,.burger:hover{transform:none}
 }
+
+/* ===== Full theme parity: boot, wipe, effects (all pages) ===== */
+[data-theme="light"] #boot{background:radial-gradient(700px 420px at 85% -5%,rgba(216,178,92,.4),transparent 62%),#f6f2e7;color:#14663c}
+[data-theme="light"] #boot .bar2{border-color:#b9cdb4;background:#fffdf7}
+[data-theme="light"] #boot .bar2 i{background:linear-gradient(90deg,#177245,#d8b25c)}
+[data-theme="light"] #wipe{background:#f6f2e7;color:#14663c}
+[data-theme="light"] .termline{border-top-color:#ddd3ba}
+[data-theme="light"] .termline input{color:#26352b;caret-color:#177245}
+[data-theme="light"] .tabs span:hover{color:#1a261e}
+[data-theme="light"] .branchsvg circle{fill:#fdfbf4}
+[data-theme="light"] .phone-status{color:#43544a}
+[data-theme="light"] .ps-pill{background:#26352b}
+[data-theme="light"] ::selection{background:#d8b25c;color:#241a04}
+[data-theme="light"] #glow{background:radial-gradient(circle,rgba(216,178,92,.28),transparent 65%)}
+[data-theme="light"] .kbdhint{box-shadow:0 12px 30px rgba(96,78,32,.18)}
+[data-theme="light"] #minimap i{background:#d9cfb2}
+[data-theme="light"] .badge,[data-theme="light"] .floatpill{background:#fffdf7;color:#43544a;border-color:#ddd3ba;box-shadow:0 14px 32px rgba(96,78,32,.18)}
+[data-theme="light"] .hero::before{color:rgba(23,114,69,.28)}
+[data-theme="light"] #constellation{opacity:.55}
+[data-theme="light"] .btn.solid{color:#fff8e6}
+[data-theme="light"] input[type=range]{accent-color:#177245}
+[data-theme="light"] .demo,[data-theme="light"] .result,[data-theme="light"] .cert{box-shadow:0 14px 34px rgba(96,78,32,.10)}
+[data-theme="light"] .marquee{background:rgba(255,253,247,.55)}
+[data-theme="light"] footer{background:linear-gradient(180deg,transparent,rgba(239,233,218,.7))}
+html{color-scheme:dark}html[data-theme="light"]{color-scheme:light}
