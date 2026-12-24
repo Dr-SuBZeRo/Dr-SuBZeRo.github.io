@@ -1,6 +1,8 @@
 <div align="center">
 
-  <img src="assets/social-preview.png" alt="SuBZeRo — Independent Android Developer" width="100%">
+  <img src="assets/readme-banner.svg" alt="SuBZeRo — Independent Android Developer" width="100%">
+
+  <img src="assets/readme-typing.svg" alt="privacy-first Android apps" width="100%">
 
   # SuBZeRo
 
@@ -13,15 +15,24 @@
 
 </div>
 
----
+<img src="assets/readme-divider.svg" width="100%">
 
-## About this website
+## 🌿 About this website
 
 Official portfolio of **SuBZeRo**, an independent Android developer building small, practical, privacy-first apps — offline-first, with no ads, no accounts and no tracking.
 
 **Live website:** https://dr-subzero.github.io/
 
-## Product catalogue
+## 📱 Product catalogue
+
+<img src="assets/readme-divider.svg" width="100%">
+
+<p align="center">
+  <a href="https://dr-subzero.github.io/products/margiq/"><img src="https://img.shields.io/badge/MargiQ-v2.3.1-1e7a4c?style=for-the-badge" alt="MargiQ v2.3.1"></a>
+  <a href="https://dr-subzero.github.io/products/cashq/"><img src="https://img.shields.io/badge/CashQ-v1.2.0-d8a93c?style=for-the-badge" alt="CashQ v1.2.0"></a>
+  <a href="https://dr-subzero.github.io/products/walletq/"><img src="https://img.shields.io/badge/WalletQ-v1.1.0-2b6cb0?style=for-the-badge" alt="WalletQ v1.1.0"></a>
+  <a href="https://dr-subzero.github.io/products/certq/"><img src="https://img.shields.io/badge/CertQ-v0.1.0--dev-805ad5?style=for-the-badge" alt="CertQ v0.1.0-dev"></a>
+</p>
 
 | Product | Platform | Status | Page |
 |---|---|---|---|
@@ -33,7 +44,9 @@ Official portfolio of **SuBZeRo**, an independent Android developer building sma
 | **ClinicQ** | Android | Foundation stage, not clinically validated | [Overview](https://dr-subzero.github.io/products/clinicq/) · [Downloads](https://dr-subzero.github.io/products/clinicq/downloads/) · [Privacy](https://dr-subzero.github.io/privacy/clinicq.html) |
 | **Environment Deep Cleaner** | Windows | PowerShell toolkit, Apache-2.0 | [Overview](https://dr-subzero.github.io/products/environment-deep-cleaner/) · [Downloads](https://dr-subzero.github.io/products/environment-deep-cleaner/downloads/) · [Privacy](https://dr-subzero.github.io/privacy/environment-deep-cleaner.html) |
 
-## Website features
+## ✨ Website features
+
+<img src="assets/readme-divider.svg" width="100%">
 
 - **Multi-page portfolio** — home, products catalogue, a page + downloads + privacy policy per app, About and 404.
 - **Working app models** — live MargiQ margin/GST/ITC calculator, CashQ denomination counter, WalletQ budget model and CertQ certificate preview.
@@ -45,15 +58,21 @@ Official portfolio of **SuBZeRo**, an independent Android developer building sma
 - **SEO & sharing** — canonical URLs, Open Graph/Twitter cards with a 1200×630 PNG preview, JSON-LD, sitemap and robots.txt on every page.
 - **Privacy & security** — no cookies, no analytics; Content-Security-Policy and referrer policy on every page; third-party requests (Google Fonts, GitHub icons/API) disclosed in the privacy notice.
 
-## Design direction
+## 🎨 Design direction
+
+<img src="assets/readme-divider.svg" width="100%">
 
 Independent-developer theme: a PC/editor window, GitHub tree, terminal and free open source. Dark green-and-gold palette with a designed warm-paper light theme. Hand-built feel, animation-rich, optimised dynamically for phone, tablet, Windows and Mac.
 
-## Technology
+## 🛠 Technology
+
+<img src="assets/readme-divider.svg" width="100%">
 
 Lightweight static site — HTML5, CSS and vanilla JavaScript, hosted on GitHub Pages. No framework, backend, database or build step required to serve it.
 
-## Repository structure
+## 🗂 Repository structure
+
+<img src="assets/readme-divider.svg" width="100%">
 
 ```text
 .
@@ -75,6 +94,8 @@ Lightweight static site — HTML5, CSS and vanilla JavaScript, hosted on GitHub 
 └── robots.txt
 ```
 
-## Licence
+## 📜 Licence
+
+<img src="assets/readme-divider.svg" width="100%">
 
 Website content © SuBZeRo. Individual apps are open source under their own repository licences.
