@@ -361,7 +361,8 @@ tb.innerHTML=APPS4.map(a=>`<a href="${tbBase}products/${a.slug}/index.html" titl
 <button id="snd" title="Toggle UI sounds"><span class="tb-ico">♪</span>sound</button>
 <span class="tb-clock" id="tbclock"></span>`;
 document.body.appendChild(tb);
-tb.querySelectorAll("a[href^='/']").forEach(a=>{if(location.pathname===new URL(a.href).pathname){a.classList.add("on");a.setAttribute("aria-current","page")}});
+const normPath=p=>p.replace(/index\.html$/,"").replace(/\/?$/,"/");
+tb.querySelectorAll("a[href^='/']").forEach(a=>{if(normPath(location.pathname)===normPath(new URL(a.href).pathname)){a.classList.add("on");a.setAttribute("aria-current","page")}});
 const tickClock=()=>{const el=document.getElementById("tbclock");
 if(el)el.innerHTML=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"})+"<br>IST"};
 tickClock();let clockTimer=setInterval(tickClock,20000);
