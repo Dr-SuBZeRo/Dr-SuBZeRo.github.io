@@ -115,7 +115,7 @@ const ctx=cv.getContext("2d");let W,H,cols,drops;
 const chars="{}<>/;=$#⎇★λ01ktfunval".split("");
 function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.floor(W/26);drops=Array(cols).fill(0).map(()=>Math.random()*40)}
 size();addEventListener("resize",size);
-setInterval(()=>{ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--bg");ctx.globalAlpha=.16;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+setInterval(()=>{if(document.hidden||document.body.classList.contains("idle"))return;ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--bg");ctx.globalAlpha=.16;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
 ctx.font="14px 'JetBrains Mono',monospace";ctx.fillStyle=root.dataset.theme==="light"?"#2e8b57":"#57c98a";
 drops.forEach((y,i)=>{ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*26,y*22);
 drops[i]=y*22>H&&Math.random()>.976?0:y+1})},70);}
@@ -482,3 +482,8 @@ ph.prepend(sb)}
 const tb=document.getElementById("taskbar");
 if(tb)tb.setAttribute("aria-label",os==="windows"?"Taskbar":os==="mac"?"Dock":os==="android"?"Android dock":"App dock");
 })();
+
+/* idle guard: pause decorative animation after 45s without interaction (prevents GPU glitch/scale drift on phones) */
+(()=>{let last=Date.now();const wake=()=>{last=Date.now();document.body.classList.remove("idle")};
+["pointerdown","pointermove","touchstart","keydown","scroll","wheel"].forEach(e=>addEventListener(e,wake,{passive:true}));
+setInterval(()=>{if(Date.now()-last>45000)document.body.classList.add("idle")},5000);})();
