@@ -13,23 +13,52 @@ SKIP_SCHEMES = {"http", "https", "mailto", "tel", "data"}
 ERRORS: list[str] = []
 
 
+IDS: dict[Path, set[str]] = {}
+PENDING_FRAGMENTS: list[tuple[Path, Path, str, str]] = []
+
+
 class LinkParser(HTMLParser):
     def __init__(self, file: Path) -> None:
         super().__init__(convert_charrefs=True)
         self.file = file
+        IDS.setdefault(file.resolve(), set())
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        for key in ("id", "name"):
+            if values.get(key):
+                IDS[self.file.resolve()].add(values[key])
         for attr in ("href", "src", "poster"):
             value = values.get(attr)
             if value:
                 check_link(self.file, value)
         srcset = values.get("srcset")
         if srcset:
-            for part in srcset.split(","):
-                url = part.strip().split(" ")[0]
-                if url:
-                    check_link(self.file, url)
+            for url in parse_srcset(srcset):
+                check_link(self.file, url)
+
+
+def parse_srcset(value: str) -> list[str]:
+    """Parse srcset candidates, handling commas inside data URLs."""
+    urls, i, n = [], 0, len(value)
+    while i < n:
+        while i < n and value[i] in " ,":
+            i += 1
+        if i >= n:
+            break
+        start = i
+        if value[i:i+5].lower() == "data:":
+            # data URL runs to whitespace (descriptor) - commas belong to it
+            while i < n and not value[i].isspace():
+                i += 1
+            urls.append(value[start:i].rstrip(","))
+        else:
+            while i < n and not value[i].isspace() and value[i] != ",":
+                i += 1
+            urls.append(value[start:i])
+        while i < n and value[i] != ",":
+            i += 1
+    return [u for u in urls if u]
 
 
 def check_link(source: Path, raw: str) -> None:
@@ -40,9 +69,9 @@ def check_link(source: Path, raw: str) -> None:
     if not raw:
         return
     if raw.startswith("#"):
-        frag = raw[1:]
-        if frag and f'id="{frag}"' not in source.read_text(encoding="utf-8", errors="ignore"):
-            ERRORS.append(f"{source.relative_to(ROOT)}: missing fragment target: {raw}")
+        frag = unquote(raw[1:])
+        if frag:
+            PENDING_FRAGMENTS.append((source, source.resolve(), frag, raw))
         return
     parsed = urlsplit(raw)
     if parsed.scheme.lower() in SKIP_SCHEMES or parsed.netloc:
@@ -59,6 +88,8 @@ def check_link(source: Path, raw: str) -> None:
         return
     if target.is_dir():
         target = target / "index.html"
+    if parsed.fragment and target.suffix == ".html":
+        PENDING_FRAGMENTS.append((source, target, unquote(parsed.fragment), raw))
     if not target.exists():
         ERRORS.append(f"{source.relative_to(ROOT)}: missing local target: {raw}")
 
@@ -80,6 +111,10 @@ def main() -> int:
             ET.parse(file)
         except (ET.ParseError, OSError, UnicodeError) as exc:
             ERRORS.append(f"{file.relative_to(ROOT)}: invalid XML: {exc}")
+
+    for source, target, frag, raw in PENDING_FRAGMENTS:
+        if target.exists() and frag not in IDS.get(target, set()):
+            ERRORS.append(f"{source.relative_to(ROOT)}: missing fragment target: {raw}")
 
     if ERRORS:
         print("Static-site validation failed:")
