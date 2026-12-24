@@ -3,17 +3,18 @@ const inr=(n,d=2)=>"₹"+n.toLocaleString("en-IN",{maximumFractionDigits:d,minim
 const root=document.documentElement;
 /* theme: auto (system) / light / dark, animated toggle */
 const mqTheme=matchMedia("(prefers-color-scheme: light)");
-let themePref=localStorage.themePref||localStorage.theme||"auto";
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let themePref=store.get("themePref")||store.get("theme")||"auto";if(!["auto","light","dark"].includes(themePref))themePref="auto";
 const themeBtn=$("#theme");
 function applyTheme(){const resolved=themePref==="auto"?(mqTheme.matches?"light":"dark"):themePref;
 root.dataset.theme=resolved;root.dataset.themePref=themePref;
-if(themeBtn){themeBtn.innerHTML='<span class="th-orb" aria-hidden="true"></span><span class="th-rays" aria-hidden="true"></span><span class="th-label" aria-hidden="true">'+themePref+'</span>';
+if(themeBtn){themeBtn.innerHTML='<span class="th-orb" aria-hidden="true"></span><span class="th-rays" aria-hidden="true"></span><span class="th-label" aria-hidden="true"></span>';themeBtn.querySelector('.th-label').textContent=themePref;
 themeBtn.setAttribute("aria-label","Colour theme: "+themePref+". Activate to change.");
 themeBtn.title="Theme: "+themePref+" (tap: auto / light / dark)"}}
 applyTheme();
 mqTheme.addEventListener?.("change",()=>{if(themePref==="auto")applyTheme()});
 themeBtn?.addEventListener("click",()=>{themePref=themePref==="auto"?"light":themePref==="light"?"dark":"auto";
-localStorage.themePref=themePref;localStorage.removeItem("theme");applyTheme()});
+store.set("themePref",themePref);store.del("theme");applyTheme()});
 $("#burger")?.addEventListener("click",()=>$("#links").classList.toggle("open"));
 $("#year")&&($("#year").textContent=new Date().getFullYear());
 
@@ -99,7 +100,8 @@ setTimeout(()=>b.textContent="copy",1600)}catch{b.textContent="select & copy"}})
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* boot sequence, once per session */
-if(!reduced&&!sessionStorage.booted){sessionStorage.booted=1;
+let booted=false;try{booted=!!sessionStorage.getItem("booted");sessionStorage.setItem("booted","1")}catch(e){}
+if(!reduced&&!booted){
 const b=document.createElement("div");b.id="boot";
 b.innerHTML=`<div class="box"><p>$ whoami</p><p style="animation-delay:.18s">subzero — independent android developer, india</p>
 <p style="animation-delay:.38s">$ ls ~/apps</p><p style="animation-delay:.56s">MargiQ/&nbsp; CashQ/&nbsp; WalletQ/&nbsp; CertQ/</p>

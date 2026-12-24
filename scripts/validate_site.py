@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_SCHEMES = {"http", "https", "mailto", "tel", "javascript", "data"}
+SKIP_SCHEMES = {"http", "https", "mailto", "tel", "data"}
 ERRORS: list[str] = []
 
 
@@ -24,11 +24,25 @@ class LinkParser(HTMLParser):
             value = values.get(attr)
             if value:
                 check_link(self.file, value)
+        srcset = values.get("srcset")
+        if srcset:
+            for part in srcset.split(","):
+                url = part.strip().split(" ")[0]
+                if url:
+                    check_link(self.file, url)
 
 
 def check_link(source: Path, raw: str) -> None:
     raw = raw.strip()
-    if not raw or raw.startswith("#"):
+    if raw.lower().startswith("javascript:"):
+        ERRORS.append(f"{source.relative_to(ROOT)}: dangerous javascript: URL")
+        return
+    if not raw:
+        return
+    if raw.startswith("#"):
+        frag = raw[1:]
+        if frag and f'id="{frag}"' not in source.read_text(encoding="utf-8", errors="ignore"):
+            ERRORS.append(f"{source.relative_to(ROOT)}: missing fragment target: {raw}")
         return
     parsed = urlsplit(raw)
     if parsed.scheme.lower() in SKIP_SCHEMES or parsed.netloc:
