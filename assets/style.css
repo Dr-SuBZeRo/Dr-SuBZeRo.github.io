@@ -634,3 +634,4 @@ body.dev-linux #minimap{animation-name:railinL}
 
 /* no horizontal scroll from floating decor */
 html,body{overflow-x:hidden;overflow-x:clip}
+#coderain,#constellation{width:100%;height:100%}
