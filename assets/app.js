@@ -113,12 +113,12 @@ b.addEventListener("click",()=>b.classList.add("done"));}
 if(!reduced){const cv=document.createElement("canvas");cv.id="coderain";document.body.prepend(cv);
 const ctx=cv.getContext("2d");let W,H,cols,drops;
 const chars="{}<>/;=$#⎇★λ01ktfunval".split("");
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.floor(W/26);drops=Array(cols).fill(0).map(()=>Math.random()*40)}
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.floor(W/38);drops=Array(cols).fill(0).map(()=>Math.random()*40)}
 size();addEventListener("resize",size);
-setInterval(()=>{if(document.hidden||document.body.classList.contains("idle"))return;ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--bg");ctx.globalAlpha=.16;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+setInterval(()=>{if(document.hidden)return;ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--bg");ctx.globalAlpha=.16;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
 ctx.font="14px 'JetBrains Mono',monospace";ctx.fillStyle=root.dataset.theme==="light"?"#2e8b57":"#57c98a";
-drops.forEach((y,i)=>{ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*26,y*22);
-drops[i]=y*22>H&&Math.random()>.976?0:y+1})},70);}
+drops.forEach((y,i)=>{ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*38,y*22);
+drops[i]=y*22>H&&Math.random()>.976?0:y+1})},90);}
 
 /* cursor glow + PC tilt + magnetic buttons */
 if(matchMedia("(hover:hover)").matches&&!reduced){
@@ -400,13 +400,13 @@ dots[2].setAttribute("aria-pressed",String(max))})}}
 if(hero&&!reduced){const cv=document.createElement("canvas");cv.id="constellation";hero.prepend(cv);
 const ctx=cv.getContext("2d");let W,H,pts=[],mx=-999,my=-999;
 const resize=()=>{W=cv.width=hero.offsetWidth;H=cv.height=hero.offsetHeight;
-pts=Array.from({length:Math.min(70,W/16)},()=>({x:Math.random()*W,y:Math.random()*H,
+pts=Array.from({length:Math.min(44,W/24)},()=>({x:Math.random()*W,y:Math.random()*H,
 vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}))};
 resize();addEventListener("resize",resize);
 hero.addEventListener("mousemove",e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
 hero.addEventListener("mouseleave",()=>{mx=my=-999});
 let rafId=null;
-function draw(){if(document.body.classList.contains("idle")){rafId=requestAnimationFrame(draw);return}ctx.clearRect(0,0,W,H);
+function draw(){ctx.clearRect(0,0,W,H);
 pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;
 const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);
 if(d<150&&d>1){p.x+=dx/d*.7;p.y+=dy/d*.7}
@@ -483,7 +483,3 @@ const tb=document.getElementById("taskbar");
 if(tb)tb.setAttribute("aria-label",os==="windows"?"Taskbar":os==="mac"?"Dock":os==="android"?"Android dock":"App dock");
 })();
 
-/* idle guard: pause decorative animation after 45s without interaction (prevents GPU glitch/scale drift on phones) */
-(()=>{let last=Date.now();const wake=()=>{last=Date.now();document.body.classList.remove("idle")};
-["pointerdown","pointermove","touchstart","keydown","scroll","wheel"].forEach(e=>addEventListener(e,wake,{passive:true}));
-setInterval(()=>{if(Date.now()-last>45000)document.body.classList.add("idle")},5000);})();
