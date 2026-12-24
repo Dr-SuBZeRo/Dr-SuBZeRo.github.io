@@ -10,8 +10,8 @@
 
   Software with purpose. Built with care.
 
-  [![Website](https://img.shields.io/badge/Website-dr--subzero.github.io-1e7a4c?style=for-the-badge&logo=githubpages&logoColor=white)](https://dr-subzero.github.io/)
-  [![GitHub](https://img.shields.io/badge/GitHub-Dr--SuBZeRo-181717?style=for-the-badge&logo=github)](https://github.com/Dr-SuBZeRo)
+  [![Website](assets/badge-website.svg)](https://dr-subzero.github.io/)
+  [![GitHub](assets/badge-github.svg)](https://github.com/Dr-SuBZeRo)
 
 </div>
 
@@ -89,6 +89,13 @@ Lightweight static site — HTML5, CSS and vanilla JavaScript, hosted on GitHub 
 │   ├── products.js             # Download-page release listings
 │   ├── profile.svg             # Developer profile artwork
 │   └── social-preview.png      # 1200×630 link-preview image
+├── .github/workflows/validate-site.yml # Pull request and main-branch validation
+├── scripts/validate_site.py    # Local link and XML/SVG validation
+├── CONTRIBUTING.md             # Contribution workflow and checklist
+├── CODE_OF_CONDUCT.md          # Community standards
+├── SECURITY.md                 # Private vulnerability reporting
+├── DEPLOYMENT.md               # GitHub Pages publishing guide
+├── LICENSE
 ├── favicon.svg
 ├── sitemap.xml
 └── robots.txt
@@ -99,3 +106,33 @@ Lightweight static site — HTML5, CSS and vanilla JavaScript, hosted on GitHub 
 <img src="assets/readme-divider.svg" width="100%">
 
 Website content © SuBZeRo. Individual apps are open source under their own repository licences.
+
+## 🤝 Contributing
+
+This is a maintainer-led portfolio repository. Bug reports, accessibility feedback, and focused improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. Keep changes privacy-conscious and avoid adding tracking, advertising, unnecessary cookies, or avoidable third-party dependencies.
+
+## 🔐 Security
+
+Please do not publish exploitable vulnerability details in public issues. Follow the private reporting process in [SECURITY.md](SECURITY.md).
+
+## 🌍 Deployment
+
+The site is designed for GitHub Pages from the `main` branch root. See [DEPLOYMENT.md](DEPLOYMENT.md) for publishing and rollback guidance. The connected GitHub tools cannot verify or change the Pages publishing-source setting; confirm it in **Settings → Pages**.
+
+## 🧪 Validation
+
+A lightweight validation script checks local HTML references and parses XML/SVG files:
+
+```bash
+python3 scripts/validate_site.py
+```
+
+GitHub Actions runs this check on pushes and pull requests targeting `main`.
+
+## 📚 Project policies
+
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Deployment guide](DEPLOYMENT.md)
+- [License](LICENSE)
