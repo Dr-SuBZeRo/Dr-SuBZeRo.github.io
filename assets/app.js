@@ -149,11 +149,14 @@ if(e.key==="g")open("https://github.com/Dr-SuBZeRo","_blank");
 if(e.key==="?"){hint.classList.add("show");setTimeout(()=>hint.classList.remove("show"),4000)}});
 
 /* logo scramble on hover */
-const logo=$(".logo");
-logo?.addEventListener("mouseenter",()=>{const orig=logo.innerHTML,chars="!<>-_\\/[]{}=+*^?#";
-let frame=0;const iv=setInterval(()=>{logo.textContent="SuBZeRo".split("").map((c,i)=>
+$$(".logo").forEach(logo=>{const orig=logo.innerHTML,chars="!<>-_\\/[]{}=+*^?#";let iv=null;
+const stop=()=>{if(iv){clearInterval(iv);iv=null}logo.innerHTML=orig};
+logo.addEventListener("mouseenter",()=>{if(iv||reduced)return;let frame=0;
+iv=setInterval(()=>{const ava=logo.querySelector(".logo-ava")?.outerHTML||"";
+logo.innerHTML=ava+"SuBZeRo".split("").map((c,i)=>
 i<frame/2?c:chars[Math.floor(Math.random()*chars.length)]).join("");
-if(++frame>16){clearInterval(iv);logo.innerHTML=orig}},34)});
+if(++frame>16)stop()},34)});
+logo.addEventListener("mouseleave",stop)});
 
 /* ===== Animation pack v3 ===== */
 /* custom cursor */
