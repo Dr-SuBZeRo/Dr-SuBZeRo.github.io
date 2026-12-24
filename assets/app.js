@@ -438,3 +438,33 @@ div.innerHTML="<b>0</b><span>★ on GitHub (live)</span>";wrap.appendChild(div);
 const el=div.querySelector("b");
 let n=0;const iv=setInterval(()=>{n+=Math.max(1,Math.ceil(stars/24));
 if(n>=stars){n=stars;clearInterval(iv)}el.textContent=n},45)}}).catch(()=>{})}
+
+/* ===== Device-adaptive layer: phone / tablet / Windows / Mac / Android / iOS ===== */
+(function(){
+const ua=navigator.userAgent||"";
+const os=/Android/i.test(ua)?"android":/iPhone|iPad|iPod/i.test(ua)?"ios":/Macintosh|Mac OS/i.test(ua)?"mac":/Windows/i.test(ua)?"windows":"linux";
+document.body.classList.add("dev-"+os);document.body.dataset.os=os;
+const sizeClass=()=>{const w=innerWidth,touch=matchMedia("(pointer:coarse)").matches;
+const s=w<640?"phone":w<1100?"tablet":"desktop";
+document.body.classList.remove("size-phone","size-tablet","size-desktop");
+document.body.classList.add("size-"+s);if(touch)document.body.classList.add("touch");
+document.body.dataset.size=s};
+sizeClass();addEventListener("resize",sizeClass,{passive:true});
+/* terminal chrome speaks the visitor's OS */
+const titles={android:"adb shell — subzero@android: ~/apps",ios:"subzero@iphone: ~/apps — zsh",
+windows:"Windows PowerShell — C:\\Users\\SuBZeRo\\android",mac:"subzero@macbook: ~/android — zsh",linux:"subzero@india: ~/android — zsh"};
+const wt=document.querySelector(".pc .winbar span");if(wt)wt.textContent=titles[os];
+const prompts={android:"$ adb shell",windows:"PS C:\\android>",mac:"subzero@macbook %",ios:"iphone %",linux:"$"};
+$$(".termline>span").forEach(p=>p.textContent=prompts[os]);
+/* phone mockup gets a native status bar */
+const ph=document.querySelector(".phone");
+if(ph&&(os==="android"||os==="ios")){const sb=document.createElement("div");sb.className="phone-status";
+const time=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false});
+sb.innerHTML=os==="android"?`<span>${time}</span><span class="ps-icons">5G ▂▄▆ 🔋</span>`:`<span>${time}</span><span class="ps-pill"></span><span class="ps-icons">▂▄▆ 🔋</span>`;
+ph.prepend(sb)}
+/* dock label per OS */
+const tb=document.getElementById("taskbar");
+if(tb)tb.setAttribute("aria-label",os==="windows"?"Taskbar":os==="mac"?"Dock":os==="android"?"Android dock":"App dock");
+/* lighter background animation on small / low-power screens */
+if(innerWidth<640||(navigator.hardwareConcurrency||8)<=4)document.body.classList.add("lite");
+})();
