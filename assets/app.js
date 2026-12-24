@@ -20,7 +20,7 @@ $$(".app[data-st]").forEach(a=>a.classList.toggle("hide",c.dataset.f!=="all"&&a.
 
 if(matchMedia("(hover:hover)").matches)$$(".app").forEach(card=>{
 card.addEventListener("mousemove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-card.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-3px)`});
+card.style.transform=`perspective(900px) rotateX(${-y*10}deg) rotateY(${x*10}deg) translateY(-6px) scale(1.02)`});
 card.addEventListener("mouseleave",()=>card.style.transform="")});
 
 /* MargiQ working model */
