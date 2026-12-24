@@ -1,8 +1,19 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const inr=(n,d=2)=>"₹"+n.toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
 const root=document.documentElement;
-if(localStorage.theme)root.dataset.theme=localStorage.theme;
-$("#theme")?.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.theme=root.dataset.theme});
+/* theme: auto (system) / light / dark, animated toggle */
+const mqTheme=matchMedia("(prefers-color-scheme: light)");
+let themePref=localStorage.themePref||localStorage.theme||"auto";
+const themeBtn=$("#theme");
+function applyTheme(){const resolved=themePref==="auto"?(mqTheme.matches?"light":"dark"):themePref;
+root.dataset.theme=resolved;root.dataset.themePref=themePref;
+if(themeBtn){themeBtn.innerHTML='<span class="th-orb" aria-hidden="true"></span><span class="th-rays" aria-hidden="true"></span><span class="th-label" aria-hidden="true">'+themePref+'</span>';
+themeBtn.setAttribute("aria-label","Colour theme: "+themePref+". Activate to change.");
+themeBtn.title="Theme: "+themePref+" (tap: auto / light / dark)"}}
+applyTheme();
+mqTheme.addEventListener?.("change",()=>{if(themePref==="auto")applyTheme()});
+themeBtn?.addEventListener("click",()=>{themePref=themePref==="auto"?"light":themePref==="light"?"dark":"auto";
+localStorage.themePref=themePref;localStorage.removeItem("theme");applyTheme()});
 $("#burger")?.addEventListener("click",()=>$("#links").classList.toggle("open"));
 $("#year")&&($("#year").textContent=new Date().getFullYear());
 
@@ -350,6 +361,8 @@ tb.innerHTML=APPS4.map(a=>`<a href="${tbBase}products/${a.slug}/index.html" titl
 <button id="snd" title="Toggle UI sounds"><span class="tb-ico">♪</span>sound</button>
 <span class="tb-clock" id="tbclock"></span>`;
 document.body.appendChild(tb);
+const normPath=p=>p.replace(/index\.html$/,"").replace(/\/?$/,"/");
+tb.querySelectorAll("a[href^='/']").forEach(a=>{if(normPath(location.pathname)===normPath(new URL(a.href).pathname)){a.classList.add("on");a.setAttribute("aria-current","page")}});
 const tickClock=()=>{const el=document.getElementById("tbclock");
 if(el)el.innerHTML=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"})+"<br>IST"};
 tickClock();let clockTimer=setInterval(tickClock,20000);
